@@ -1,8 +1,8 @@
 # YT Buttons — AR-01 Architecture Review
 
-**Revision:** 0.1 · **Date:** 2026-12-27 · **Status:** Proposed, awaiting owner approval  
+**Revision:** 1.0 · **Date:** 2026-12-27 · **Status:** Approved by owner, 2026-12-27  
 **Repository:** hankimuye/YT-Buttons  
-**Gate:** Architecture review only; implementation and compatibility claims are not authorized by this document.
+**Gate:** AR-01 approved by the owner; REQ-01 authorized. Production implementation and unverified compatibility claims remain unauthorized.
 
 ## 1. Purpose
 
@@ -112,7 +112,7 @@ AR-01 is a paper architecture decision. After requirements approval, the smalles
 
 If Q02–Q05 fail, stop and present actual findings, alternate B or conditional C, and revised tradeoffs for owner approval; no brittle production workaround. POC code is isolated, not release code. Later milestones include unit tests of registry/validation/compiler, integration tests against actual YOOtheme, accessibility and cache tests, locale coverage, packaging and install/upgrade regression. Use small steps and retain evidence in this repository.
 
-## 9. Development governance and decisions requested
+## 9. Development governance and approved decisions
 
 | ID | Proposed decision |
 |---|---|
@@ -122,4 +122,4 @@ If Q02–Q05 fail, stop and present actual findings, alternate B or conditional 
 | AR-D04 | Start with native Button, then embedded native button links; optional suite integrations follow core validation. |
 | AR-D05 | GPL-3.0-only, GitHub distribution, six UI languages, no cloud services, no mandatory coding. |
 
-Stages: AR-01 approval → REQ-01 requirements baseline → isolated native integration POC/qualification → HLD-01 design constrained by findings → detailed design (schema and compiler, adapter, editor, security/lifecycle, testing/release) → implementation plan → milestone implementation in small increments. No production plugin code before the architecture and subsequent gates are accepted. This review's recommendations are proposed rather than owner-approved.
+Stages: AR-01 approval → REQ-01 requirements baseline → isolated native integration POC/qualification → HLD-01 design constrained by findings → detailed design (schema and compiler, adapter, editor, security/lifecycle, testing/release) → implementation plan → milestone implementation in small increments. No production plugin code before the architecture and subsequent gates are accepted. The owner explicitly approved AR-01 and authorized REQ-01 on 2026-12-27. AR-D01–AR-D05 are accepted as the architectural direction; conditional approaches and technical qualification gates remain in force.
