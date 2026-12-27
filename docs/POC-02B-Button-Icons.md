@@ -33,3 +33,9 @@ Minimum theme remains 5.0.58, with no exact-version lock.
 5. If YT Icons is installed, select a Lucide, Tabler and uploaded My Icons
    icon and verify frontend rendering, reload, and saving.
 6. Confirm the standard Button element is unchanged.
+
+## Automated verification
+- Implementation commit: `3349e9bce90f5caa3e5723f40de78ef149242e6c`.
+- GitHub Actions run 52107475718, PHP 8.5.4: all 8 plugin PHP files and two fixtures linted, 115 inherited/schema checks plus 39 targeted icon checks, 154 total passed.
+- Verified exact ZIP contents and archive integrity. SHA-256: ac60aabec94246350fe30c26b7574bb316cf05c39beb144172534c9d56e6d2d9.
+- Live editor, preview, publication and YT Icons integration remain pending manual verification.
