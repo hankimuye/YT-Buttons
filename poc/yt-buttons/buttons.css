@@ -20,6 +20,7 @@
     width: var(--ytb-width, auto);
     max-width: 100%;
     min-height: 24px;
+    min-width: 24px;
     padding: var(--ytb-padding);
     border-width: var(--ytb-border-width);
     border-radius: var(--ytb-radius);
@@ -30,6 +31,7 @@
     text-align: center;
     text-decoration: none;
     overflow-wrap: anywhere;
+    white-space: normal;
 }
 /* Theme mode deliberately sets no color, background or border color.
    UIkit's theme and inverse/hover/active selectors provide those values. */
@@ -47,8 +49,9 @@
     text-decoration: none;
 }
 .ytb-custom-group a.ytb-custom-button:focus-visible {
-    outline: 2px solid currentColor;
-    outline-offset: 3px;
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 5px #111;
 }
 
 /* The icon inherits normal, hover and focus text colors. The label can wrap
@@ -84,4 +87,16 @@
     clip-path: inset(50%);
     white-space: nowrap;
     border: 0;
+}
+
+
+/* Respect motion preferences even when the inherited theme has effects. */
+@media (prefers-reduced-motion: reduce) {
+    .ytb-custom-group .ytb-custom-button,
+    .ytb-custom-group .ytb-custom-button::before,
+    .ytb-custom-group .ytb-custom-button::after,
+    .ytb-custom-group .ytb-custom-button * {
+        animation: none !important;
+        transition: none !important;
+    }
 }

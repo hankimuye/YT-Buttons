@@ -1,0 +1,227 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# YT Buttons translations.
+
+msgid ""
+msgstr "Project-Id-Version: YT Buttons 1.0.0-rc.1\nLanguage: nl_NL\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
+
+msgid "Custom button"
+msgstr "Aangepaste knop"
+
+msgid "Buttons"
+msgstr "Knoppen"
+
+msgid "Space between buttons (px)"
+msgstr "Ruimte tussen knoppen (px)"
+
+msgid "Alignment"
+msgstr "Uitlijning"
+
+msgid "Left"
+msgstr "Links"
+
+msgid "Center"
+msgstr "Midden"
+
+msgid "Right"
+msgstr "Rechts"
+
+msgid "Content"
+msgstr "Inhoud"
+
+msgid "Layout"
+msgstr "Indeling"
+
+msgid "Button label"
+msgstr "Knoptekst"
+
+msgid "Icon"
+msgstr "Pictogram"
+
+msgid "Select an optional icon from the icon library."
+msgstr "Kies eventueel een pictogram uit de pictogrambibliotheek."
+
+msgid "Icon only (hide button text)"
+msgstr "Alleen pictogram (knoptekst verbergen)"
+
+msgid "Accessible label"
+msgstr "Toegankelijk label"
+
+msgid "Describe the action, for example Search or Download. Required for an icon-only button if Button label is empty; otherwise the button label is used."
+msgstr "Beschrijf de actie, bijvoorbeeld Zoeken of Downloaden. Verplicht bij alleen een pictogram als de knoptekst leeg is; anders wordt de knoptekst gebruikt."
+
+msgid "Open in a new tab"
+msgstr "Openen in een nieuw tabblad"
+
+msgid "Icon position"
+msgstr "Positie van het pictogram"
+
+msgid "Left of text"
+msgstr "Links van de tekst"
+
+msgid "Right of text"
+msgstr "Rechts van de tekst"
+
+msgid "Icon size (px)"
+msgstr "Pictogramgrootte (px)"
+
+msgid "Space between icon and text (px)"
+msgstr "Ruimte tussen pictogram en tekst (px)"
+
+msgid "Colors"
+msgstr "Kleuren"
+
+msgid "Use theme colors"
+msgstr "Themakleuren gebruiken"
+
+msgid "Custom colors"
+msgstr "Aangepaste kleuren"
+
+msgid "Use the active YOOtheme palette by default. Choose Custom colors to override the theme."
+msgstr "Gebruik standaard het actieve YOOtheme-kleurenpalet. Kies Aangepaste kleuren om hiervan af te wijken."
+
+msgid "Theme button style"
+msgstr "Knopstijl van thema"
+
+msgid "Default"
+msgstr "Standaard"
+
+msgid "Primary"
+msgstr "Primair"
+
+msgid "Secondary"
+msgstr "Secundair"
+
+msgid "Danger"
+msgstr "Gevaar"
+
+msgid "Fill"
+msgstr "Vulling"
+
+msgid "Solid"
+msgstr "Effen"
+
+msgid "Gradient"
+msgstr "Kleurverloop"
+
+msgid "Transparent"
+msgstr "Transparant"
+
+msgid "Background"
+msgstr "Achtergrond"
+
+msgid "Gradient end color"
+msgstr "Eindkleur van het verloop"
+
+msgid "Gradient angle (degrees)"
+msgstr "Verloophoek (graden)"
+
+msgid "Text color"
+msgstr "Tekstkleur"
+
+msgid "Border color"
+msgstr "Randkleur"
+
+msgid "Border width (px)"
+msgstr "Randbreedte (px)"
+
+msgid "In theme mode, changes the thickness of borders provided by the selected theme style."
+msgstr "In de themamodus wordt de dikte aangepast van randen die de gekozen themastijl bevat."
+
+msgid "Top left (px)"
+msgstr "Linksboven (px)"
+
+msgid "Top right (px)"
+msgstr "Rechtsboven (px)"
+
+msgid "Bottom right (px)"
+msgstr "Rechtsonder (px)"
+
+msgid "Bottom left (px)"
+msgstr "Linksonder (px)"
+
+msgid "Horizontal padding (px)"
+msgstr "Horizontale binnenruimte (px)"
+
+msgid "Vertical padding (px)"
+msgstr "Verticale binnenruimte (px)"
+
+msgid "Font size (px)"
+msgstr "Lettergrootte (px)"
+
+msgid "Font weight"
+msgstr "Letterdikte"
+
+msgid "Normal"
+msgstr "Normaal"
+
+msgid "Medium"
+msgstr "Gemiddeld"
+
+msgid "Semibold"
+msgstr "Halfvet"
+
+msgid "Bold"
+msgstr "Vet"
+
+msgid "Extra bold"
+msgstr "Extra vet"
+
+msgid "Shadow"
+msgstr "Schaduw"
+
+msgid "None"
+msgstr "Geen"
+
+msgid "Soft"
+msgstr "Zacht"
+
+msgid "Raised"
+msgstr "Verhoogd"
+
+msgid "Deep"
+msgstr "Diep"
+
+msgid "Fill available width"
+msgstr "Beschikbare breedte vullen"
+
+msgid "Hover background"
+msgstr "Achtergrond bij aanwijzen"
+
+msgid "Hover text color"
+msgstr "Tekstkleur bij aanwijzen"
+
+msgid "Hover border color"
+msgstr "Randkleur bij aanwijzen"
+
+msgid "Design"
+msgstr "Ontwerp"
+
+msgid "Fill and border"
+msgstr "Vulling en rand"
+
+msgid "Corners — independently adjustable"
+msgstr "Hoeken — afzonderlijk instelbaar"
+
+msgid "Size and typography"
+msgstr "Grootte en typografie"
+
+msgid "Hover"
+msgstr "Aanwijzen"
+
+msgid "Check text and background contrast in normal and hover states, especially for gradients and transparent fills."
+msgstr "Controleer het contrast tussen tekst en achtergrond in normale en aangewezen toestand, vooral bij verlopen en transparante vullingen."
+
+msgid "Keep buttons large enough to tap comfortably on touchscreens."
+msgstr "Maak knoppen groot genoeg om ze prettig te kunnen aantikken op touchscreens."
+
+msgid "YT Buttons — Diagnostics"
+msgstr "YT Buttons — Diagnostiek"
+
+msgid "Open the YOOtheme builder and add the YT Buttons element. Native Button elements are not modified."
+msgstr "Open de YOOtheme-builder en voeg het YT Buttons-element toe. Standaardknoppen worden niet gewijzigd."
+
+msgid "Diagnostic report"
+msgstr "Diagnostisch rapport"
+
+msgid "YT Buttons requires a compatible YOOtheme Pro installation. The builder element is unavailable if the theme or required API is missing."
+msgstr "YT Buttons vereist een compatibele YOOtheme Pro-installatie. Het builderelement is niet beschikbaar als het thema of de vereiste API ontbreekt."

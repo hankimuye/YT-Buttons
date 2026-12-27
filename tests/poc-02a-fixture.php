@@ -3,6 +3,7 @@
 // Synthetic stubs, NOT a real WordPress/YOOtheme integration test.
 define('ABSPATH', '/synthetic/');
 function add_action(...$args) {}
+function __($s, $domain = '') { return $GLOBALS['ytb_test_locale_map'][$s] ?? $s; }
 function wp_strip_all_tags($v) { return strip_tags($v); }
 function esc_html($v) { return htmlspecialchars($v, ENT_QUOTES, 'UTF-8'); }
 function esc_attr($v) { return esc_html($v); }

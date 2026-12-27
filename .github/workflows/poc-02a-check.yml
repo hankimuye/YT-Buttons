@@ -22,7 +22,12 @@ jobs:
           php -l tests/poc-02c-browser.php
           php -l tests/poc-02d-theme-colors.php
           php -l tests/poc-02d-browser.php
-      - run: php tests/poc-02d-theme-colors.php
+          php -l tests/rc1-qualification.php
+      - run: php tests/rc1-qualification.php
+      - name: Verify translation catalogues
+        run: |
+          python3 scripts/build-translations.py
+          git diff --exit-code -- poc/yt-buttons/languages
       - name: Synthetic browser layout and color checks (if Chromium installed)
         run: |
           browser=$(command -v google-chrome || command -v chromium || command -v chromium-browser || true)
@@ -36,3 +41,27 @@ jobs:
             grep -q '<body[^>]*data-result="pass"' /tmp/ytb-result.html || { cat /tmp/ytb-result.html; exit 1; }
             echo "Synthetic Chromium $fixture: passed"
           done
+      - name: Build and verify installable archive
+        run: python3 scripts/package.py --output /tmp/YT_Buttons_1.0.0-rc.1.zip
+  publish-rc:
+    needs: php-check
+    if: github.event_name == 'push' && github.ref == 'refs/heads/poc-02a-custom-element'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish explicitly scoped prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=1.0.0-rc.1
+          tag="v$version"
+          grep -Fq " * Version: $version" poc/yt-buttons/yt-buttons.php
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "Prerelease already exists; not overwriting it."
+            exit 0
+          fi
+          python3 scripts/package.py --output "/tmp/YT_Buttons_$version.zip"
+          gh release create "$tag" "/tmp/YT_Buttons_$version.zip" --target "$GITHUB_SHA" --prerelease --title "YT Buttons $version" --notes-file docs/RELEASE-RC1.md

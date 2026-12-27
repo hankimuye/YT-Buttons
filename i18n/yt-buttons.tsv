@@ -1,0 +1,75 @@
+English|nl_NL|de_DE|fr_FR|es_ES|pt_PT
+Custom button|Aangepaste knop|Individuelle Schaltfläche|Bouton personnalisé|Botón personalizado|Botão personalizado
+Buttons|Knoppen|Schaltflächen|Boutons|Botones|Botões
+Space between buttons (px)|Ruimte tussen knoppen (px)|Abstand zwischen Schaltflächen (px)|Espacement entre les boutons (px)|Espacio entre botones (px)|Espaço entre botões (px)
+Alignment|Uitlijning|Ausrichtung|Alignement|Alineación|Alinhamento
+Left|Links|Links|Gauche|Izquierda|Esquerda
+Center|Midden|Zentriert|Centre|Centro|Centro
+Right|Rechts|Rechts|Droite|Derecha|Direita
+Content|Inhoud|Inhalt|Contenu|Contenido|Conteúdo
+Layout|Indeling|Layout|Disposition|Diseño|Disposição
+Button label|Knoptekst|Schaltflächentext|Texte du bouton|Texto del botón|Texto do botão
+Icon|Pictogram|Symbol|Icône|Icono|Ícone
+Select an optional icon from the icon library.|Kies eventueel een pictogram uit de pictogrambibliotheek.|Wählen Sie optional ein Symbol aus der Symbolbibliothek.|Sélectionnez éventuellement une icône dans la bibliothèque.|Selecciona un icono opcional de la biblioteca de iconos.|Selecione um ícone opcional da biblioteca.
+Icon only (hide button text)|Alleen pictogram (knoptekst verbergen)|Nur Symbol (Schaltflächentext ausblenden)|Icône seule (masquer le texte du bouton)|Solo icono (ocultar el texto del botón)|Apenas ícone (ocultar o texto do botão)
+Accessible label|Toegankelijk label|Barrierefreie Beschriftung|Libellé accessible|Etiqueta accesible|Rótulo acessível
+Describe the action, for example Search or Download. Required for an icon-only button if Button label is empty; otherwise the button label is used.|Beschrijf de actie, bijvoorbeeld Zoeken of Downloaden. Verplicht bij alleen een pictogram als de knoptekst leeg is; anders wordt de knoptekst gebruikt.|Beschreiben Sie die Aktion, etwa Suchen oder Herunterladen. Bei einer reinen Symbolschaltfläche erforderlich, wenn der Schaltflächentext leer ist; andernfalls wird dieser verwendet.|Décrivez l’action, par exemple Rechercher ou Télécharger. Obligatoire pour une icône seule si le texte du bouton est vide ; sinon, ce texte est utilisé.|Describe la acción, por ejemplo Buscar o Descargar. Obligatorio para un botón de solo icono si el texto está vacío; en otro caso se usa el texto del botón.|Descreva a ação, por exemplo Pesquisar ou Transferir. Obrigatório num botão apenas com ícone se o texto do botão estiver vazio; caso contrário, utiliza-se o texto do botão.
+Open in a new tab|Openen in een nieuw tabblad|In einem neuen Tab öffnen|Ouvrir dans un nouvel onglet|Abrir en una pestaña nueva|Abrir num novo separador
+Icon position|Positie van het pictogram|Symbolposition|Position de l’icône|Posición del icono|Posição do ícone
+Left of text|Links van de tekst|Links vom Text|À gauche du texte|A la izquierda del texto|À esquerda do texto
+Right of text|Rechts van de tekst|Rechts vom Text|À droite du texte|A la derecha del texto|À direita do texto
+Icon size (px)|Pictogramgrootte (px)|Symbolgröße (px)|Taille de l’icône (px)|Tamaño del icono (px)|Tamanho do ícone (px)
+Space between icon and text (px)|Ruimte tussen pictogram en tekst (px)|Abstand zwischen Symbol und Text (px)|Espacement entre l’icône et le texte (px)|Espacio entre el icono y el texto (px)|Espaço entre o ícone e o texto (px)
+Colors|Kleuren|Farben|Couleurs|Colores|Cores
+Use theme colors|Themakleuren gebruiken|Theme-Farben verwenden|Utiliser les couleurs du thème|Usar los colores del tema|Utilizar as cores do tema
+Custom colors|Aangepaste kleuren|Eigene Farben|Couleurs personnalisées|Colores personalizados|Cores personalizadas
+Use the active YOOtheme palette by default. Choose Custom colors to override the theme.|Gebruik standaard het actieve YOOtheme-kleurenpalet. Kies Aangepaste kleuren om hiervan af te wijken.|Standardmäßig die aktive YOOtheme-Farbpalette verwenden. Wählen Sie Eigene Farben, um das Theme zu überschreiben.|Utilisez par défaut la palette YOOtheme active. Choisissez Couleurs personnalisées pour remplacer les couleurs du thème.|Usa por defecto la paleta activa de YOOtheme. Elige Colores personalizados para sustituir los del tema.|Utilize por predefinição a paleta ativa do YOOtheme. Escolha Cores personalizadas para substituir as cores do tema.
+Theme button style|Knopstijl van thema|Theme-Schaltflächenstil|Style de bouton du thème|Estilo de botón del tema|Estilo de botão do tema
+Default|Standaard|Standard|Par défaut|Predeterminado|Predefinido
+Primary|Primair|Primär|Principal|Principal|Principal
+Secondary|Secundair|Sekundär|Secondaire|Secundario|Secundário
+Danger|Gevaar|Gefahr|Danger|Peligro|Perigo
+Fill|Vulling|Füllung|Remplissage|Relleno|Preenchimento
+Solid|Effen|Einfarbig|Uni|Sólido|Sólido
+Gradient|Kleurverloop|Farbverlauf|Dégradé|Degradado|Gradiente
+Transparent|Transparant|Transparent|Transparent|Transparente|Transparente
+Background|Achtergrond|Hintergrund|Arrière-plan|Fondo|Fundo
+Gradient end color|Eindkleur van het verloop|Endfarbe des Verlaufs|Couleur finale du dégradé|Color final del degradado|Cor final do gradiente
+Gradient angle (degrees)|Verloophoek (graden)|Verlaufswinkel (Grad)|Angle du dégradé (degrés)|Ángulo del degradado (grados)|Ângulo do gradiente (graus)
+Text color|Tekstkleur|Textfarbe|Couleur du texte|Color del texto|Cor do texto
+Border color|Randkleur|Rahmenfarbe|Couleur de bordure|Color del borde|Cor da borda
+Border width (px)|Randbreedte (px)|Rahmenbreite (px)|Épaisseur de bordure (px)|Ancho del borde (px)|Largura da borda (px)
+In theme mode, changes the thickness of borders provided by the selected theme style.|In de themamodus wordt de dikte aangepast van randen die de gekozen themastijl bevat.|Im Theme-Modus wird die Stärke der Rahmen angepasst, die der gewählte Theme-Stil bereitstellt.|En mode thème, modifie l’épaisseur des bordures définies par le style du thème sélectionné.|En el modo tema, cambia el grosor de los bordes definidos por el estilo seleccionado.|No modo tema, altera a espessura das bordas definidas pelo estilo selecionado.
+Top left (px)|Linksboven (px)|Oben links (px)|Haut gauche (px)|Superior izquierda (px)|Superior esquerdo (px)
+Top right (px)|Rechtsboven (px)|Oben rechts (px)|Haut droite (px)|Superior derecha (px)|Superior direito (px)
+Bottom right (px)|Rechtsonder (px)|Unten rechts (px)|Bas droite (px)|Inferior derecha (px)|Inferior direito (px)
+Bottom left (px)|Linksonder (px)|Unten links (px)|Bas gauche (px)|Inferior izquierda (px)|Inferior esquerdo (px)
+Horizontal padding (px)|Horizontale binnenruimte (px)|Horizontaler Innenabstand (px)|Marge intérieure horizontale (px)|Relleno horizontal (px)|Espaçamento interno horizontal (px)
+Vertical padding (px)|Verticale binnenruimte (px)|Vertikaler Innenabstand (px)|Marge intérieure verticale (px)|Relleno vertical (px)|Espaçamento interno vertical (px)
+Font size (px)|Lettergrootte (px)|Schriftgröße (px)|Taille de police (px)|Tamaño de fuente (px)|Tamanho da letra (px)
+Font weight|Letterdikte|Schriftstärke|Graisse de la police|Grosor de fuente|Peso da letra
+Normal|Normaal|Normal|Normal|Normal|Normal
+Medium|Gemiddeld|Mittel|Moyen|Medio|Médio
+Semibold|Halfvet|Halbfett|Semi-gras|Seminegrita|Seminegrito
+Bold|Vet|Fett|Gras|Negrita|Negrito
+Extra bold|Extra vet|Extrafett|Très gras|Extra negrita|Extra negrito
+Shadow|Schaduw|Schatten|Ombre|Sombra|Sombra
+None|Geen|Keine|Aucune|Ninguna|Nenhuma
+Soft|Zacht|Weich|Douce|Suave|Suave
+Raised|Verhoogd|Erhaben|Surélevée|Elevada|Elevada
+Deep|Diep|Tief|Profonde|Profunda|Profunda
+Fill available width|Beschikbare breedte vullen|Verfügbare Breite ausfüllen|Occuper la largeur disponible|Ocupar el ancho disponible|Preencher a largura disponível
+Hover background|Achtergrond bij aanwijzen|Hintergrund beim Überfahren|Arrière-plan au survol|Fondo al pasar el cursor|Fundo ao passar o cursor
+Hover text color|Tekstkleur bij aanwijzen|Textfarbe beim Überfahren|Couleur du texte au survol|Color del texto al pasar el cursor|Cor do texto ao passar o cursor
+Hover border color|Randkleur bij aanwijzen|Rahmenfarbe beim Überfahren|Couleur de bordure au survol|Color del borde al pasar el cursor|Cor da borda ao passar o cursor
+Design|Ontwerp|Gestaltung|Apparence|Diseño visual|Aspeto
+Fill and border|Vulling en rand|Füllung und Rahmen|Remplissage et bordure|Relleno y borde|Preenchimento e borda
+Corners — independently adjustable|Hoeken — afzonderlijk instelbaar|Ecken — einzeln einstellbar|Coins — réglables individuellement|Esquinas — ajustables por separado|Cantos — ajustáveis individualmente
+Size and typography|Grootte en typografie|Größe und Typografie|Taille et typographie|Tamaño y tipografía|Tamanho e tipografia
+Hover|Aanwijzen|Überfahren|Survol|Al pasar el cursor|Ao passar o cursor
+Check text and background contrast in normal and hover states, especially for gradients and transparent fills.|Controleer het contrast tussen tekst en achtergrond in normale en aangewezen toestand, vooral bij verlopen en transparante vullingen.|Prüfen Sie den Kontrast zwischen Text und Hintergrund im Normal- und Hover-Zustand, insbesondere bei Verläufen und transparenten Füllungen.|Vérifiez le contraste entre le texte et l’arrière-plan au repos et au survol, surtout avec les dégradés et les remplissages transparents.|Comprueba el contraste entre texto y fondo en el estado normal y al pasar el cursor, especialmente con degradados y rellenos transparentes.|Verifique o contraste entre texto e fundo no estado normal e ao passar o cursor, especialmente com gradientes e preenchimentos transparentes.
+Keep buttons large enough to tap comfortably on touchscreens.|Maak knoppen groot genoeg om ze prettig te kunnen aantikken op touchscreens.|Achten Sie auf ausreichend große Schaltflächen für Touchscreens.|Gardez les boutons assez grands pour une utilisation tactile confortable.|Mantén los botones lo bastante grandes para tocarlos cómodamente en pantallas táctiles.|Mantenha os botões suficientemente grandes para tocar confortavelmente em ecrãs táteis.
+YT Buttons — Diagnostics|YT Buttons — Diagnostiek|YT Buttons — Diagnose|YT Buttons — Diagnostic|YT Buttons — Diagnóstico|YT Buttons — Diagnóstico
+Open the YOOtheme builder and add the YT Buttons element. Native Button elements are not modified.|Open de YOOtheme-builder en voeg het YT Buttons-element toe. Standaardknoppen worden niet gewijzigd.|Öffnen Sie den YOOtheme-Builder und fügen Sie das Element YT Buttons hinzu. Native Schaltflächen werden nicht verändert.|Ouvrez le constructeur YOOtheme et ajoutez l’élément YT Buttons. Les boutons natifs ne sont pas modifiés.|Abre el constructor de YOOtheme y añade el elemento YT Buttons. Los botones nativos no se modifican.|Abra o construtor YOOtheme e adicione o elemento YT Buttons. Os botões nativos não são modificados.
+Diagnostic report|Diagnostisch rapport|Diagnosebericht|Rapport de diagnostic|Informe de diagnóstico|Relatório de diagnóstico
+YT Buttons requires a compatible YOOtheme Pro installation. The builder element is unavailable if the theme or required API is missing.|YT Buttons vereist een compatibele YOOtheme Pro-installatie. Het builderelement is niet beschikbaar als het thema of de vereiste API ontbreekt.|YT Buttons benötigt eine kompatible YOOtheme-Pro-Installation. Das Builder-Element ist nicht verfügbar, wenn das Theme oder die erforderliche API fehlt.|YT Buttons nécessite une installation compatible de YOOtheme Pro. L’élément n’est pas disponible si le thème ou l’API requise est absent.|YT Buttons requiere una instalación compatible de YOOtheme Pro. El elemento no está disponible si falta el tema o la API necesaria.|YT Buttons requer uma instalação compatível do YOOtheme Pro. O elemento não está disponível se o tema ou a API necessária estiver ausente.

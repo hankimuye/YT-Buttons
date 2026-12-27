@@ -49,6 +49,10 @@ ob_end_clean();
         assert(style(primary,'backgroundColor') === 'rgb(112, 41, 90)', 'primary switch');
         assert(style(custom,'backgroundColor') === 'rgb(221, 51, 68)', 'custom remains unchanged');
         assert(style(normal,'borderTopLeftRadius') === '54px', 'theme switch preserves shape');
+        normal.focus();
+        assert(document.activeElement === normal && normal.matches(':focus-visible'), 'keyboard focus');
+        assert(style(normal,'outlineStyle') === 'solid' && style(normal,'outlineWidth') === '2px', 'visible focus ring');
+        assert(style(normal,'boxShadow').includes('rgb(17, 17, 17)'), 'contrasting focus shadow');
         document.body.dataset.result = 'pass';
     } catch (e) { document.body.dataset.result = 'fail'; document.body.append(e.message); }
 })();
