@@ -1,0 +1,24 @@
+name: POC-01B PHP checks
+on:
+  push:
+    branches:
+      - poc-01b-native-render
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  php-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: PHP runtime
+        run: php -v
+      - name: Lint probe PHP
+        run: |
+          php -l poc/yt-buttons-poc-01b/design.php
+          php -l poc/yt-buttons-poc-01b/yt-buttons-poc-01b.php
+          php -l poc/yt-buttons-poc-01b/uninstall.php
+          php -l tests/poc-01b-fixture.php
+      - name: Run synthetic fixtures
+        run: php tests/poc-01b-fixture.php
