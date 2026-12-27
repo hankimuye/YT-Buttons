@@ -15,3 +15,10 @@ Manual gate:
 4. Save, reopen editor, duplicate and reorder items, check retained settings. Check preview and published logged-out view (including mobile widths), links and keyboard focus.
 5. Confirm an ordinary native Button on the same page still behaves and looks as before.
 6. If missing, inspect WordPress Tools > YT Buttons and return diagnostic report plus screenshot.
+
+## Automated verification
+
+- Source commit: `0ef80322cebc2c4b58f0b00df79630c21b656b80`
+- GitHub Actions run 52105233909: successful, PHP 8.5.4; all 8 plugin PHP files and the fixture linted; 107 synthetic checks passed.
+- ZIP: YT_Buttons_POC_02A_0.0.4.zip; exact archived file contents checked; unzip integrity passed. SHA-256: 9f8d9325a13ffaf8bbf47d48068db4bc01602cd6deede7dbd38902de9c10b4c3.
+- Live WordPress/YOOtheme acceptance remains pending.
