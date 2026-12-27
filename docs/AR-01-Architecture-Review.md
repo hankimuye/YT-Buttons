@@ -1,6 +1,6 @@
 # YT Buttons — AR-01 Architecture Review
 
-**Revision:** 1.0 · **Date:** 2026-12-27 · **Status:** Approved by owner, 2026-12-27  
+**Revision:** 1.1 · **Date:** 2026-12-27 · **Status:** Approved by owner, 2026-12-27  
 **Repository:** hankimuye/YT-Buttons  
 **Gate:** AR-01 approved by the owner; REQ-01 authorized. Production implementation and unverified compatibility claims remain unauthorized.
 
@@ -19,7 +19,7 @@ The product is an independent, free GPL-3.0-only WordPress plugin. YT Icons, YT 
 * [YT Icons entry point](https://github.com/hankimuye/YT_icons/blob/main/yt-icons/yt-icons.php) corroborates the customizer hook, parent-theme checks and explicit 5.0.59 review baseline.
 * [YT News subscription module](https://github.com/hankimuye/YT-News/blob/main/yt-news/subscription-module.php) establishes another independent builder extension. Its [newsletter renderer](https://github.com/hankimuye/YT-News/blob/main/yt-news/includes/class-newsletter-renderer.php) renders email HTML and plain text separately; website CSS cannot be assumed to travel with it.
 
-The proprietary installed YOOtheme 5.0.59 runtime and a staging WordPress session were not exercised in AR-01. No undocumented event signature, native style enumeration, selector, save/publish behavior or version compatibility is declared qualified.
+The installed YOOtheme runtime and a staging WordPress session were not exercised in AR-01. The owner subsequently supplied YOOtheme 5.0.60 for private source inspection; this does not establish runtime compatibility. No undocumented event signature, native style enumeration, selector, save/publish behavior or version compatibility is declared qualified.
 
 ## 3. Proposed user experience and scope
 
@@ -86,7 +86,7 @@ Renaming a preset must never break usage; duplicating yields a new ID. Archive h
 
 ## 7. Compatibility, security and accessibility
 
-Proposed target baseline: WordPress installation used by the existing plugin suite (prior suite headers specify WordPress 6.1 and PHP 7.4, not a qualification result); YOOtheme Pro 5.0.59 as initial runtime target. Keep the existing PHP 8.5 staging configuration supported after qualification. Decide minimum WordPress/PHP versions from the actual YOOtheme requirement and test matrix rather than claiming unsupported combinations. Target versions must be published as tested, and future versions capability-checked. Parent theme and child theme must be covered.
+Proposed target baseline: WordPress installation used by the existing plugin suite (prior suite headers specify WordPress 6.1 and PHP 7.4, not a qualification result); YOOtheme Pro 5.0.60 as the current first runtime qualification target, with an eligibility floor of 5.0.58 and feature/schema guards, not an exact-version restriction. Keep the existing PHP 8.5 staging configuration supported after qualification. Decide minimum WordPress/PHP versions from the actual YOOtheme requirement and test matrix rather than claiming unsupported combinations. Target versions must be published as tested, and future versions capability-checked. Parent theme and child theme must be covered.
 
 Access controls: require appropriate WordPress capabilities (manage_options for registry writes and imports; edit_theme_options or permitted builder capability for layout selection, subject to qualification); check authorization and nonce/REST authentication server-side for every write, sanitize and escape all editor strings, bound input and response sizes, use revision checks, protect against CSS/HTML injection. Editor translations use WordPress locale and catalogs (English, Dutch, German, French, Spanish, Portuguese); labels and text must wrap.
 
@@ -102,7 +102,7 @@ AR-01 is a paper architecture decision. After requirements approval, the smalles
 
 | ID | Evidence required |
 |---|---|
-| Q01 | Load/unload module on the actual 5.0.59 installation, including child theme; unsupported/absent theme does not fail. |
+| Q01 | Load/unload module on the current actual YOOtheme installation (5.0.60 at the time of this revision), including child theme; unsupported/absent theme does not fail. |
 | Q02 | Add a single sample preset selection to a native Button/item without altering the commercial theme. Show normal native choices remain. |
 | Q03 | Save, publish, reload and reopen the editor; native label/link/dynamic setting remains correct, stable preset ID persists, cancel leaves published state unchanged. |
 | Q04 | Compile an adjustable corner radius/color to scope only the chosen anchor/button; verify editor preview and logged-out frontend. No style leaking to a second untouched button. |
@@ -118,8 +118,8 @@ If Q02–Q05 fail, stop and present actual findings, alternate B or conditional 
 |---|---|
 | AR-D01 | Native integration first; shared registry and CSS compiler; no independent button element unless necessary and approved. |
 | AR-D02 | Reusable centrally managed visual designs, named and selectable from the builder; existing YOOtheme styles retained and native fallback preserved. |
-| AR-D03 | Target 5.0.59 for first qualification; WordPress/PHP minimum and broader version claims determined by tests. |
+| AR-D03 | Qualify 5.0.60 first; accept 5.0.58+ for guarded probing, then determine declared WordPress/PHP/YOOtheme support from tests. Do not pin to one version. |
 | AR-D04 | Start with native Button, then embedded native button links; optional suite integrations follow core validation. |
 | AR-D05 | GPL-3.0-only, GitHub distribution, six UI languages, no cloud services, no mandatory coding. |
 
-Stages: AR-01 approval → REQ-01 requirements baseline → isolated native integration POC/qualification → HLD-01 design constrained by findings → detailed design (schema and compiler, adapter, editor, security/lifecycle, testing/release) → implementation plan → milestone implementation in small increments. No production plugin code before the architecture and subsequent gates are accepted. The owner explicitly approved AR-01 and authorized REQ-01 on 2026-12-27. AR-D01–AR-D05 are accepted as the architectural direction; conditional approaches and technical qualification gates remain in force.
+Stages: AR-01 approval → REQ-01 requirements baseline → isolated native integration POC/qualification → HLD-01 design constrained by findings → detailed design (schema and compiler, adapter, editor, security/lifecycle, testing/release) → implementation plan → milestone implementation in small increments. No production plugin code before the architecture and subsequent gates are accepted. The owner explicitly approved AR-01 and authorized REQ-01 on 2026-12-27. AR-D01–AR-D05 are accepted as the architectural direction. The owner subsequently required support across versions rather than an exact version gate; revision 1.1 records that change; conditional approaches and technical qualification gates remain in force.
