@@ -40,3 +40,10 @@ User direction: buttons may consist solely of an icon, without visible text.
 
 Live builder/preview/frontend rendering and assistive technology testing
 are not replaced by synthetic PHP checks.
+
+## Automated verification
+- Implementation commit: `5f0017aab80f2e76edc37b89c76257c591c45887`.
+- GitHub Actions run 52108531265, PHP 8.5.4: all 8 plugin PHP files and four fixture scripts linted; 119 baseline/schema, 39 icon and 32 icon-only checks, 190 total passed.
+- Actual headless Chromium synthetic layout fixture passed: fallback text before SVG, clipped label after SVG, equal 42 px button dimensions with circular styling, accessible name/aria-hidden marker, normal button and fallback restored on SVG removal.
+- Verified exact ZIP contents and archive integrity. SHA-256: baf944769fecb068df0c5c84f0b5692e08757f7d75976f00464437d647ae3911.
+- Actual WordPress/YOOtheme editor and frontend, assistive technology and optional YT Icons integration still require manual verification.
