@@ -41,6 +41,9 @@ jobs:
             "$browser" --headless --no-sandbox --disable-gpu --disable-background-networking --disable-dev-shm-usage --window-size=390,844 --dump-dom file:///tmp/ytb-test.html > /tmp/ytb-result.html
             grep -q '<body[^>]*data-result="pass"' /tmp/ytb-result.html || { cat /tmp/ytb-result.html; exit 1; }
             echo "Synthetic Chromium $fixture: passed"
+            if [ "$fixture" = "poc-02d-browser" ]; then
+              node tests/chromium-keyboard.mjs "$browser" /tmp/ytb-test.html
+            fi
           done
       - name: Build and verify installable archive
         run: python3 scripts/package.py --output /tmp/YT_Buttons_1.0.0.zip
