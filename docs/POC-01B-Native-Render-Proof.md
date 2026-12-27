@@ -38,6 +38,6 @@ Use a disposable test page and deactivate POC-01A before installing this indepen
 
 ## Testing
 
-The synthetic fixtures in tests/poc-01b-fixture.php cover validation, CSS compilation, contrast, native schema extension and stable ID, injection/ambiguity failure, independent two-item decoration, native fallback and unrelated nodes. They do not execute the commercial theme. PHP lint and fixture results must be reported separately from actual WordPress runtime qualification.
+The synthetic fixtures in tests/poc-01b-fixture.php cover validation, CSS compilation, contrast, native schema extension and stable ID, injection/ambiguity failure, independent two-item decoration, native fallback and unrelated nodes. They do not execute the commercial theme. GitHub Actions run 52102547896 on implementation commit ae2cb710e94b21a40deb3e6f9537d6b6c7c77793 passed on PHP 8.5.4 CLI: all four PHP files linted and 43 synthetic fixture checks passed. The ZIP was independently checked for archive integrity and byte-matched source contents. These checks do not qualify live WordPress/YOOtheme rendering or persistence.
 
 The next gate is a real staging run; production visual designer and broader native coverage remain out of scope until the integration seam is established.
