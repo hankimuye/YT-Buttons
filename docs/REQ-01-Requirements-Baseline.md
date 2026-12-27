@@ -1,7 +1,7 @@
 # YT Buttons — REQ-01 Requirements Baseline
 
-**Revision:** 1.0 · **Date:** 2026-12-27 · **Status:** Approved by owner, 2026-12-27  
-**Architecture:** [AR-01 v1.0, approved](AR-01-Architecture-Review.md)  
+**Revision:** 1.1 · **Date:** 2026-12-27 · **Status:** Approved by owner, 2026-12-27  
+**Architecture:** [AR-01 v1.1, approved direction](AR-01-Architecture-Review.md)  
 **Gate:** REQ-01 accepted; isolated POC-01 authorized. No production implementation or runtime qualification is claimed.
 
 ## 1. Product intent
@@ -106,7 +106,7 @@ A WordPress/YOOtheme Pro administrator must be able to design the appearance of 
 
 | ID | Priority | Requirement | Acceptance criterion |
 |---|---|---|---|
-| REQ-061 | M | First version qualification | Qualify actual YOOtheme Pro 5.0.59 with the staging WordPress/PHP environment; report exact versions and evidence. No claim that every >=5.0.59 release works. |
+| REQ-061 | M | First version qualification | Qualify actual YOOtheme Pro 5.0.60 with staging WordPress/PHP; report exact versions and evidence. Probe eligibility starts at 5.0.58, with capability/schema checks and no exact-version lock. Eligibility is not a claim that every later version works. |
 | REQ-062 | M | Unsupported environments | Absent/incompatible parent theme, unavailable adapter hook or unsupported PHP/WP range is handled without fatal errors or unrelated output; admin sees plain notice if safe to run. |
 | REQ-063 | M | Parent and child themes | Run with stock YOOtheme parent and a child theme on the qualified baseline; native style and fallback function in each case. |
 | REQ-064 | M | Version matrix | Publish tested minimum/supported WP/PHP/YOOtheme combinations after qualification, including existing PHP 8.5 staging when available; suite header versions are not proof. |
@@ -149,7 +149,7 @@ Owner approval was received on 2026-12-27. Prepare isolated POC-01 and qualify i
 | REQ-D01 | Retain native styles and native action; integrate native Button and embed links before broadening coverage. No standalone Button clone without a separate approved architecture decision. |
 | REQ-D02 | Corner radius/custom dimensions and independently tunable shapes are core. Complex polygon/clip-path shapes and per-button local overrides are conditional rather than promised. |
 | REQ-D03 | Central presets, preview, export/import, safe archive and restore are core; permanent deletion of used designs is not a 1.0 requirement. |
-| REQ-D04 | Use actual 5.0.59 as initial qualification target; exact WP/PHP minima, broader theme support, resource limits and performance budgets are determined by qualification and detailed design. |
+| REQ-D04 | Use actual 5.0.60 as current qualification target. Owner requires no exact-version pin: use a minimum-version and capability/schema gate, initially 5.0.58+ for probing. Declare actual support and WP/PHP minima from qualified evidence; resource limits and performance budgets follow detailed design. |
 | REQ-D05 | Six UI languages and GPLv3 standalone distribution at 1.0; optional YT Icons/Forms/News integrations are later, separately approved scope. |
 
 ## 12. Traceability notes

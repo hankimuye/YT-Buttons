@@ -2,7 +2,7 @@
 /**
  * Plugin Name: YT Buttons POC-01A
  * Description: Staging-only native button field and schema qualification. Does not style buttons.
- * Version: 0.0.1
+ * Version: 0.0.2
  * Requires PHP: 7.4
  * License: GPL-3.0-only
  * Plugin URI: https://github.com/hankimuye/YT-Buttons
@@ -13,8 +13,9 @@ namespace YTButtonsPoc;
 if (!defined('ABSPATH')) exit;
 require_once __DIR__ . '/schema.php';
 
-const VERSION = '0.0.1';
-const TARGET_THEME = '5.0.59';
+const VERSION = '0.0.2';
+const MIN_THEME_VERSION = '5.0.58';
+const SOURCE_REVIEWED_VERSION = '5.0.60';
 const TTL = 1800;
 const SLUG = 'yt-buttons-poc-01a';
 
@@ -25,7 +26,8 @@ function theme_state(): array {
     return [
         'is_yootheme' => $isYt,
         'version' => $isYt ? $version : '',
-        'exact_target' => $isYt && $version === TARGET_THEME,
+        'eligible_version' => $isYt && version_compare($version, MIN_THEME_VERSION, '>='),
+        'source_reviewed_version' => SOURCE_REVIEWED_VERSION,
         'child_theme' => is_child_theme(),
     ];
 }
@@ -49,7 +51,7 @@ function retain(array $state): void {
 
 function setup(): void {
     $GLOBALS['ytbp_01a_hook'] = 'unsupported_theme';
-    if (!theme_state()['exact_target']) return;
+    if (!theme_state()['eligible_version']) return;
     $GLOBALS['ytbp_01a_hook'] = 'event_api_unavailable';
     if (!class_exists('YOOtheme\\Event') || !is_callable(['YOOtheme\\Event', 'on'])) return;
     try {
@@ -97,7 +99,7 @@ function handle_action(): void {
     $mode = is_string($raw) ? sanitize_key(wp_unslash($raw)) : '';
     if ($mode === 'clear') {
         delete_transient(key());
-    } elseif (in_array($mode, ['capture', 'field'], true) && theme_state()['exact_target']) {
+    } elseif (in_array($mode, ['capture', 'field'], true) && theme_state()['eligible_version'] && ($GLOBALS['ytbp_01a_hook'] ?? '') === 'registered') {
         $now = time();
         retain([
             'mode' => $mode,
@@ -120,12 +122,17 @@ function page(): void {
     $theme = theme_state();
     $state = active_state();
     $report = [
-        'format' => 'yt-buttons-poc-01a-v1',
+        'format' => 'yt-buttons-poc-01a-v2',
         'build' => VERSION,
         'wordpress' => get_bloginfo('version'),
         'php' => PHP_VERSION,
         'theme' => $theme,
         'builder_type_hook' => $GLOBALS['ytbp_01a_hook'] ?? 'not_registered',
+        'builder_type_scope' => 'editor_serialization',
+        'builder_api' => [
+            'get_type' => class_exists('YOOtheme\\Builder') && method_exists('YOOtheme\\Builder', 'getType'),
+            'add_transform' => class_exists('YOOtheme\\Builder') && method_exists('YOOtheme\\Builder', 'addTransform'),
+        ],
         'session' => $state ?: null,
     ];
     $flags = JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES;
@@ -134,9 +141,9 @@ function page(): void {
     <div class="wrap">
       <h1>YT Buttons POC-01A</h1>
       <p><strong>Staging only.</strong> This probe does not change button appearance or create a preset registry.</p>
-      <p>Target: YOOtheme Pro <?php echo esc_html(TARGET_THEME); ?> exactly. Capture lasts 30 minutes and is restricted to your administrator session.</p>
-      <?php if (!$theme['exact_target']): ?>
-        <div class="notice notice-warning inline"><p>The target theme is not active. The builder hook and field experiment are disabled.</p></div>
+      <p>Eligible: YOOtheme Pro <?php echo esc_html(MIN_THEME_VERSION); ?> or later, subject to API and schema checks. Source reviewed: <?php echo esc_html(SOURCE_REVIEWED_VERSION); ?>; runtime support is not yet qualified. Capture lasts 30 minutes and is restricted to your administrator session.</p>
+      <?php if (!$theme['eligible_version'] || ($GLOBALS['ytbp_01a_hook'] ?? '') !== 'registered'): ?>
+        <div class="notice notice-warning inline"><p>The theme version or builder event API is not eligible. The field experiment is disabled.</p></div>
       <?php endif; ?>
       <ol>
         <li>Start read-only capture, then open a disposable page in YOOtheme, add a native Button and open an individual button item.</li>
@@ -148,8 +155,8 @@ function page(): void {
         <?php wp_nonce_field('ytbp_01a_control'); ?>
         <input type="hidden" name="action" value="ytbp_01a_control">
         <p>
-          <button class="button button-primary" name="ytbp_mode" value="capture" <?php disabled(!$theme['exact_target']); ?>>Start read-only capture</button>
-          <button class="button" name="ytbp_mode" value="field" <?php disabled(!$theme['exact_target']); ?>>Start optional field test</button>
+          <button class="button button-primary" name="ytbp_mode" value="capture" <?php disabled(!$theme['eligible_version'] || ($GLOBALS['ytbp_01a_hook'] ?? '') !== 'registered'); ?>>Start read-only capture</button>
+          <button class="button" name="ytbp_mode" value="field" <?php disabled(!$theme['eligible_version'] || ($GLOBALS['ytbp_01a_hook'] ?? '') !== 'registered'); ?>>Start optional field test</button>
           <button class="button" name="ytbp_mode" value="clear">Clear session</button>
         </p>
       </form>

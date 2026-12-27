@@ -1,10 +1,12 @@
 === YT Buttons POC-01A ===
 License: GPL-3.0-only
-Version: 0.0.1
+Version: 0.0.2
 Requires PHP: 7.4
 
 STAGING ONLY. This is a disposable qualification probe, not the YT Buttons production plugin.
-Target runtime: YOOtheme Pro 5.0.59 exactly.
+Eligible range: YOOtheme Pro 5.0.58 or newer, subject to API and schema checks.
+Source reviewed: 5.0.60. Runtime qualification is pending; eligibility is not a
+claim of compatibility with every version.
 
 1. Upload this ZIP through Plugins > Add New > Upload Plugin and activate.
 2. Open Tools > YT Buttons POC. Start read-only capture.

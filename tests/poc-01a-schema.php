@@ -20,10 +20,10 @@ $base = [
     'name' => 'button_item',
     'fields' => [
         'content' => ['type' => 'text', 'default' => 'private sample'],
-        'link_style' => ['type' => 'select', 'options' => ['Primary' => 'primary']],
+        'button_style' => ['type' => 'select', 'options' => ['Primary' => 'primary']],
     ],
-    'fieldset' => ['default' => ['fields' => ['content', 'link_style']]],
-    'defaults' => ['link_style' => 'primary'],
+    'fieldset' => ['default' => ['fields' => ['content', 'button_style']]],
+    'defaults' => ['button_style' => 'primary'],
     'transforms' => ['render' => static function () {}],
     'templates' => ['render' => '/private/theme/path.php'],
 ];
@@ -32,8 +32,8 @@ $out = add_probe_field($base, $status);
 check($status === 'candidate_added', 'flat schema accepted');
 check(isset($out['fields'][FIELD]), 'probe field declared');
 check($out['fields'][FIELD]['options']['Sample preset (test only)'] === SAMPLE, 'stable sample ID');
-check($out['fieldset']['default']['fields'] === ['content', 'link_style', FIELD], 'field appended');
-check($out['fields']['link_style'] === $base['fields']['link_style'], 'native field unchanged');
+check($out['fieldset']['default']['fields'] === ['content', 'button_style', FIELD], 'field appended');
+check($out['fields']['button_style'] === $base['fields']['button_style'], 'native field unchanged');
 check($out['defaults'] === $base['defaults'], 'native defaults unchanged');
 check($out['templates'] === $base['templates'], 'native templates unchanged');
 check($out['transforms'] === $base['transforms'], 'native transforms unchanged');
@@ -44,7 +44,7 @@ $tabs['fieldset']['default'] = [
     'type' => 'tabs',
     'fields' => [
         ['title' => 'Content', 'fields' => ['content']],
-        ['title' => 'Settings', 'fields' => [['type' => 'group', 'fields' => ['link_style']]]],
+        ['title' => 'Settings', 'fields' => [['type' => 'group', 'fields' => ['button_style']]]],
     ],
 ];
 $out = add_probe_field($tabs, $status);
@@ -66,7 +66,7 @@ $fixture['fieldset']['default']['fields'][] = FIELD;
 check(add_probe_field($fixture, $status) === $fixture && $status === 'reference_already_exists', 'existing reference unchanged');
 $summary = summarize_type($base);
 $serial = json_encode($summary);
-check($summary['fields']['link_style']['options_count'] === 1, 'style options counted');
+check($summary['fields']['button_style']['options_count'] === 1, 'native button style options counted');
 check($summary['transform_keys'] === ['render'], 'transform key captured');
 check(strpos($serial, 'private sample') === false, 'no field values captured');
 check(strpos($serial, '/private/theme/path.php') === false, 'no template paths captured');

@@ -92,14 +92,14 @@ function add_probe_field(array $type, string &$status): array {
     $kind = $set['type'] ?? '';
     if ($kind === 'tabs') {
         // Append to the first documented tab with a fields list, preferably
-        // one containing the existing link_style/style field.
+        // one containing the existing button_style/link_style/style field.
         $target = null;
         foreach ($entries as $key => $tab) {
             if (!is_array($tab) || !is_array($tab['fields'] ?? null)) continue;
             if ($target === null) $target = $key;
             $tabRefs = [];
             collect_refs($tab['fields'], $tabRefs);
-            if (in_array('link_style', $tabRefs, true) || in_array('style', $tabRefs, true)) {
+            if (in_array('button_style', $tabRefs, true) || in_array('link_style', $tabRefs, true) || in_array('style', $tabRefs, true)) {
                 $target = $key;
                 break;
             }
