@@ -1,8 +1,8 @@
 # YT Buttons — REQ-01 Requirements Baseline
 
-**Revision:** 0.1 · **Date:** 2026-12-27 · **Status:** Proposed, awaiting owner approval  
+**Revision:** 1.0 · **Date:** 2026-12-27 · **Status:** Approved by owner, 2026-12-27  
 **Architecture:** [AR-01 v1.0, approved](AR-01-Architecture-Review.md)  
-**Gate:** Requirements only. No plugin implementation or runtime qualification is claimed.
+**Gate:** REQ-01 accepted; isolated POC-01 authorized. No production implementation or runtime qualification is claimed.
 
 ## 1. Product intent
 
@@ -15,7 +15,7 @@ A WordPress/YOOtheme Pro administrator must be able to design the appearance of 
 * **M — Must:** 1.0 release requirement. A failure is an open requirement, not a pass. Changing or deferring it requires explicit owner approval.
 * **C — Conditional:** needs a qualified supported extension contract or accessibility proof; if not delivered, explicitly document the limitation and obtain owner approval.
 * **L — Later:** optional integration scope, not a dependency or release gate for the standalone 1.0 product. No other repository changes are authorized by REQ-01.
-* Each numbered requirement is independently traceable to evidence. Actual runtime tests, source reviews and automated fixtures must be distinguished. The proposed baseline is 74 requirements (69 Must, 2 Conditional, 3 Later), not an implementation or test result.
+* Each numbered requirement is independently traceable to evidence. Actual runtime tests, source reviews and automated fixtures must be distinguished. The approved baseline is 74 requirements (69 Must, 2 Conditional, 3 Later), not an implementation or test result.
 
 ## 3. Product and integration
 
@@ -140,9 +140,9 @@ A WordPress/YOOtheme Pro administrator must be able to design the appearance of 
 
 The initial proof of concept is intentionally disposable and small: just one named sample design with a radius and color, two references, one untouched control, save/cancel/reload and fallback. Q06–Q07 may be separate focused qualification steps. Requirements not exercised by POC remain open for subsequent design and milestones.
 
-Following REQ-01 approval: prepare isolated POC-01 and qualify it against an authorized staging installation. If actual theme is unavailable, fixture-only tests must be marked unqualified; ask for an install/test on the staging site rather than claiming success. Stop if Q02–Q05 cannot be proven. After the POC, proceed to HLD-01, then detailed design, implementation plan, production development and release acceptance.
+Owner approval was received on 2026-12-27. Prepare isolated POC-01 and qualify it against an authorized staging installation. If actual theme is unavailable, fixture-only tests must be marked unqualified; ask for an install/test on the staging site rather than claiming success. Stop if Q02–Q05 cannot be proven. After the POC, proceed to HLD-01, then detailed design, implementation plan, production development and release acceptance.
 
-## 11. Proposed scope decisions requiring sign-off
+## 11. Approved scope decisions
 
 | Decision | Proposal |
 |---|---|
