@@ -55,15 +55,15 @@ check($GLOBALS['yt_buttons_status'] === 'elements_registered', 'registration sta
 register_elements(new stdClass());
 check($GLOBALS['yt_buttons_status'] === 'builder_api_unavailable', 'missing API guarded');
 $base = button_style([]);
-check(contains($base, '--ytb-bg:#205e8b'), 'default solid');
+check(!contains($base, '--ytb-bg:'), 'default uses theme colors');
 check(contains($base, '--ytb-radius:12px 12px 12px 12px'), 'default corners');
 $asym = button_style(['radius_tl' => 0, 'radius_tr' => '30', 'radius_br' => 100, 'radius_bl' => 4]);
 check(contains($asym, '--ytb-radius:0px 30px 100px 4px'), 'independent corners in correct order');
-check(contains(button_style(['fill' => 'gradient', 'background' => '#ABC', 'gradient_end' => '#112233', 'gradient_angle' => '90']), 'linear-gradient(90deg,#abc,#112233)'), 'gradient');
-check(contains(button_style(['fill' => 'transparent']), '--ytb-bg:transparent'), 'outline-compatible fill');
+check(contains(button_style(['color_mode' => 'custom', 'fill' => 'gradient', 'background' => '#ABC', 'gradient_end' => '#112233', 'gradient_angle' => '90']), 'linear-gradient(90deg,#abc,#112233)'), 'gradient');
+check(contains(button_style(['color_mode' => 'custom', 'fill' => 'transparent']), '--ytb-bg:transparent'), 'outline-compatible fill');
 check(contains(button_style(['full_width' => true]), '--ytb-width:100%'), 'full width');
 check(contains(button_style(['full_width' => 'false']), '--ytb-width:auto'), 'string false is not true');
-check(contains(button_style(['hover_background' => '#abc']), '--ytb-hover-bg:#abc'), 'hover independent');
+check(contains(button_style(['color_mode' => 'custom', 'hover_background' => '#abc']), '--ytb-hover-bg:#abc'), 'hover independent');
 check(contains(button_style(['shadow' => 'raised']), '--ytb-shadow:0 7px'), 'raised shadow');
 check(number(-10, 0, 100, 12) === 0 && number('500', 0, 100, 12) === 100, 'bounds');
 foreach (['2px', [], null, '1e2', false, INF] as $x) check(number($x, 0, 100, 12) === 12, 'invalid number fallback');
@@ -72,7 +72,7 @@ foreach (['url(https://evil)', '#fff;position:fixed', '<script>', 'rgb(999,0,0)'
 check(color('rgba(10,20,30,.4)', '#fff') === 'rgba(10,20,30,.4)', 'valid rgba');
 check(color('RGB(12, 34, 56)', '#fff') === 'rgb(12,34,56)', 'valid rgb');
 check(color('#AABBCCDD', '#fff') === '#aabbccdd', 'valid alpha hex');
-check(!contains(button_style(['background' => '#fff;display:none', 'gradient_angle' => '0);url(x)', 'font_weight' => '1;position:fixed']), 'display:none'), 'untrusted style injection rejected');
+check(!contains(button_style(['color_mode' => 'custom', 'background' => '#fff;display:none', 'gradient_angle' => '0);url(x)', 'font_weight' => '1;position:fixed']), 'display:none'), 'untrusted style injection rejected');
 check(group_style(['gap' => 6, 'alignment' => 'center']) === '--ytb-gap:6px;--ytb-align:center', 'group alignment and spacing');
 check(group_style(['gap' => 90, 'alignment' => 'evil']) === '--ytb-gap:48px;--ytb-align:flex-start', 'group sanitized');
 $a = button_markup(['content' => 'Read & learn', 'link' => '/read?a=1&b=2', 'new_tab' => true]);

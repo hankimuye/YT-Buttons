@@ -7,6 +7,7 @@ function defaults(): array {
         'content' => 'Explore more', 'link' => '#', 'new_tab' => false,
         'icon' => '', 'icon_position' => 'left', 'icon_size' => 20, 'icon_gap' => 8,
         'icon_only' => false, 'accessible_label' => '',
+        'color_mode' => 'theme', 'theme_palette' => 'default',
         'fill' => 'solid', 'background' => '#205e8b', 'gradient_end' => '#7442ab',
         'gradient_angle' => 135, 'foreground' => '#ffffff',
         'border_color' => '#205e8b', 'border_width' => 1,
@@ -45,32 +46,49 @@ function enabled($v): bool {
     return in_array($v, [true, 1, '1'], true);
 }
 
+/** Require affirmative opt-in. Older/malformed items use theme colors. */
+function color_mode(array $props): string {
+    return choice($props['color_mode'] ?? '', ['theme', 'custom'], 'theme');
+}
+function color_classes(array $props): string {
+    if (color_mode($props) === 'custom') return 'ytb-custom-colors';
+    $palette = choice($props['theme_palette'] ?? '', ['default', 'primary', 'secondary', 'danger'], 'default');
+    return 'ytb-theme-colors uk-button uk-button-' . $palette;
+}
+
 /** Build only fixed, typed declarations; never accept arbitrary CSS. */
 function button_style(array $props): string {
     $d = defaults();
     $p = array_replace($d, $props);
     $c = static function ($key) use ($p, $d) { return color($p[$key], $d[$key]); };
     $n = static function ($key, $min, $max) use ($p, $d) { return number($p[$key], $min, $max, $d[$key]); };
-    $fill = choice($p['fill'], ['solid', 'gradient', 'transparent'], $d['fill']);
-    $background = $fill === 'transparent' ? 'transparent' : $c('background');
-    if ($fill === 'gradient') $background = 'linear-gradient(' . $n('gradient_angle', 0, 360) . 'deg,' . $c('background') . ',' . $c('gradient_end') . ')';
     $shadow = [
         'none' => 'none', 'soft' => '0 4px 12px rgba(0,0,0,.18)',
         'raised' => '0 7px 0 rgba(0,0,0,.20)', 'deep' => '0 8px 22px rgba(0,0,0,.28)',
     ][choice($p['shadow'], ['none', 'soft', 'raised', 'deep'], 'none')];
     $radius = [];
     foreach (['radius_tl', 'radius_tr', 'radius_br', 'radius_bl'] as $key) $radius[] = $n($key, 0, 100) . 'px';
-    return implode(';', [
-        '--ytb-bg:' . $background, '--ytb-fg:' . $c('foreground'),
-        '--ytb-border:' . $c('border_color'), '--ytb-border-width:' . $n('border_width', 0, 12) . 'px',
+    $styles = [
+        '--ytb-border-width:' . $n('border_width', 0, 12) . 'px',
         '--ytb-radius:' . implode(' ', $radius), '--ytb-padding:' . $n('padding_y', 0, 48) . 'px ' . $n('padding_x', 0, 96) . 'px',
         '--ytb-font-size:' . $n('font_size', 12, 36) . 'px',
         '--ytb-font-weight:' . choice($p['font_weight'], ['400', '500', '600', '700', '800'], '600'),
         '--ytb-shadow:' . $shadow, '--ytb-width:' . (enabled($p['full_width']) ? '100%' : 'auto'),
-        '--ytb-hover-bg:' . $c('hover_background'), '--ytb-hover-fg:' . $c('hover_foreground'),
-        '--ytb-hover-border:' . $c('hover_border'),
         '--ytb-icon-gap:' . $n('icon_gap', 0, 40) . 'px',
-    ]);
+    ];
+    // Never compile color overrides unless custom colors were explicitly chosen.
+    if (color_mode($p) === 'custom') {
+        $fill = choice($p['fill'], ['solid', 'gradient', 'transparent'], $d['fill']);
+        $background = $fill === 'transparent' ? 'transparent' : $c('background');
+        if ($fill === 'gradient') $background = 'linear-gradient(' . $n('gradient_angle', 0, 360) . 'deg,' . $c('background') . ',' . $c('gradient_end') . ')';
+        $styles = array_merge($styles, [
+            '--ytb-bg:' . $background, '--ytb-fg:' . $c('foreground'),
+            '--ytb-border:' . $c('border_color'),
+            '--ytb-hover-bg:' . $c('hover_background'), '--ytb-hover-fg:' . $c('hover_foreground'),
+            '--ytb-hover-border:' . $c('hover_border'),
+        ]);
+    }
+    return implode(';', $styles);
 }
 
 function group_style(array $p): string {
@@ -115,7 +133,7 @@ function button_markup(array $props, bool $styled = true): string {
         $label = choice($p['icon_position'], ['left', 'right'], 'left') === 'right'
             ? $label . $icon : $icon . $label;
     }
-    $attributes = $styled ? ' class="ytb-custom-button' . ($iconOnly ? ' ytb-icon-only' : '') . '" style="' . esc_attr(button_style($p)) . '"' : '';
+    $attributes = $styled ? ' class="ytb-custom-button' . ($iconOnly ? ' ytb-icon-only' : '') . ' ' . color_classes($p) . '" style="' . esc_attr(button_style($p)) . '"' : '';
     if ($url === '') return '<span' . $attributes . '>' . $label . '</span>';
     // The fallback label is also an accessible name; explicitly name icon-only
     // links even when the icon component has not yet rendered.

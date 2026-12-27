@@ -9,14 +9,14 @@ check(in_array('accessible_label', $item['fieldset']['default']['fields'][0]['fi
 check(contains($item['fields']['icon_position']['enable'], '!icon_only'), 'position irrelevant for icon-only');
 check(contains($item['fields']['icon_gap']['enable'], '!icon_only'), 'spacing irrelevant for icon-only');
 $a = \YTButtons\button_markup(['content' => 'Search', 'icon' => 'search', 'icon_only' => true, 'link' => '/search']);
-check(contains($a, 'class="ytb-custom-button ytb-icon-only"'), 'icon-only class');
+check(contains($a, 'class="ytb-custom-button ytb-icon-only '), 'icon-only class');
 check(contains($a, 'aria-label="Search"'), 'name from existing label');
 check(contains($a, '<span class="ytb-icon-only-label">Search</span>'), 'fallback label');
 check(!contains($a, 'class="ytb-custom-label"'), 'no ordinary visible label markup');
 check(contains($a, 'uk-icon="icon: search; width: 20; height: 20"'), 'icon preserved');
 check(contains($a, 'href="/search"'), 'link unchanged');
 $b = \YTButtons\button_markup(['content' => '', 'accessible_label' => 'Download PDF', 'icon' => 'download', 'link' => '/download']);
-check(contains($b, 'class="ytb-custom-button ytb-icon-only"'), 'blank text automatically uses icon-only mode');
+check(contains($b, 'class="ytb-custom-button ytb-icon-only '), 'blank text automatically uses icon-only mode');
 check(contains($b, 'aria-label="Download PDF"'), 'explicit accessible name');
 check(contains($b, '>Download PDF</span>'), 'fallback text from accessible label');
 $c = \YTButtons\button_markup(['content' => 'Download', 'accessible_label' => 'Download PDF', 'icon' => 'download', 'icon_only' => '1']);

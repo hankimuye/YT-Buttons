@@ -5,7 +5,7 @@ ob_start();
 require __DIR__ . '/poc-02c-icon-only.php';
 ob_end_clean();
 $circle = [
-    'content' => 'Search', 'icon' => 'search', 'icon_only' => true, 'link' => '/find',
+    'content' => 'Search', 'icon' => 'search', 'icon_only' => true, 'link' => '/find', 'color_mode' => 'custom',
     'padding_x' => 10, 'padding_y' => 10, 'radius_tl' => 100, 'radius_tr' => 100,
     'radius_bl' => 100, 'radius_br' => 100,
 ];

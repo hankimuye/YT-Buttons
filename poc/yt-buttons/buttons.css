@@ -21,10 +21,8 @@
     max-width: 100%;
     min-height: 24px;
     padding: var(--ytb-padding);
-    border: var(--ytb-border-width) solid var(--ytb-border);
+    border-width: var(--ytb-border-width);
     border-radius: var(--ytb-radius);
-    background: var(--ytb-bg);
-    color: var(--ytb-fg);
     font-size: var(--ytb-font-size);
     font-weight: var(--ytb-font-weight);
     box-shadow: var(--ytb-shadow);
@@ -33,8 +31,16 @@
     text-decoration: none;
     overflow-wrap: anywhere;
 }
-.ytb-custom-group a.ytb-custom-button:hover,
-.ytb-custom-group a.ytb-custom-button:focus-visible {
+/* Theme mode deliberately sets no color, background or border color.
+   UIkit's theme and inverse/hover/active selectors provide those values. */
+.ytb-custom-group .ytb-custom-button.ytb-custom-colors {
+    background: var(--ytb-bg);
+    color: var(--ytb-fg);
+    border-style: solid;
+    border-color: var(--ytb-border);
+}
+.ytb-custom-group a.ytb-custom-button.ytb-custom-colors:hover,
+.ytb-custom-group a.ytb-custom-button.ytb-custom-colors:focus-visible {
     background: var(--ytb-hover-bg);
     color: var(--ytb-hover-fg);
     border-color: var(--ytb-hover-border);
