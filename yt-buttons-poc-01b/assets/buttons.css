@@ -1,0 +1,41 @@
+/* SPDX-License-Identifier: GPL-3.0-only */
+.yt-buttons-group a.yt-buttons-custom.uk-button {
+    box-sizing: border-box;
+    background-image: none;
+    border-style: solid;
+    border-width: var(--yt-button-border, 2px);
+    border-color: var(--yt-button-color, #245f9c);
+    border-radius: var(--yt-button-radius, 12px);
+    padding: var(--yt-button-py, 10px) var(--yt-button-px, 24px);
+    line-height: 1.4;
+    min-height: 24px;
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+.yt-buttons-group a.yt-buttons-solid.uk-button {
+    background-color: var(--yt-button-color, #245f9c);
+    color: var(--yt-button-fill-text, white);
+}
+.yt-buttons-group a.yt-buttons-outline.uk-button {
+    background-color: transparent;
+    color: var(--yt-button-outline-text, #245f9c);
+}
+.yt-buttons-group a.yt-buttons-solid.uk-button:hover {
+    background-color: var(--yt-button-color, #245f9c);
+    color: var(--yt-button-fill-text, white);
+    filter: brightness(.9);
+}
+.yt-buttons-group a.yt-buttons-outline.uk-button:hover {
+    background-color: var(--yt-button-color, #245f9c);
+    color: var(--yt-button-fill-text, white);
+}
+.yt-buttons-group a.yt-buttons-custom.uk-button:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+}
+@media (forced-colors: active) {
+    .yt-buttons-group a.yt-buttons-custom.uk-button {
+        border: 2px solid ButtonText;
+    }
+}
