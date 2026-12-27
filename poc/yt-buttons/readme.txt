@@ -1,12 +1,12 @@
 === YT Buttons ===
 Requires at least: 6.1
 Requires PHP: 7.4
-Stable tag: 1.0.0-rc.1
+Stable tag: 1.0.0
 License: GPL-3.0-only
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
 Independent custom button element for WordPress and YOOtheme Pro.
-This is a release candidate, not the final 1.0 release.
+Stable release 1.0.0, GNU GPLv3.
 
 == Installation ==
 Back up your site and test on staging. Replace the previous YT Buttons
@@ -30,8 +30,9 @@ The builder uses WordPress locale. Saved button labels and values are unchanged.
 == Compatibility ==
 YOOtheme Pro 5.0.58+ with runtime capability checks, no exact version pin.
 Private user-provided 5.0.58, 5.0.59 and 5.0.60 sources compared. Earlier
-0.0.7 tested by owner; actual RC installation, translations, child theme,
-browser coverage and other theme-version runtime checks remain pending.
+0.0.7 tested by owner; release candidate approved by the owner. Full
+older/newer theme runtime, child theme, locale and browser matrix not
+independently verified.
 WordPress 6.1 and PHP 7.4 are declared minimums, not live qualified.
 YT Icons, if installed, uses the same registry; its collections are not
 bundled, required or live-qualified here. Native Button remains unchanged.
@@ -42,6 +43,9 @@ Existing layout data remains, but custom element rendering stops when YT
 Buttons is inactive. Reactivate to render custom buttons again.
 
 == Changelog ==
+= 1.0.0 =
+* First stable release; approved standalone button scope.
+* No feature changes from the accepted release candidate.
 = 1.0.0-rc.1 =
 * Six editor languages, guarded localization and registration.
 * Improved keyboard focus, reduced-motion behavior and contrast/touch guidance.

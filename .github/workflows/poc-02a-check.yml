@@ -1,8 +1,9 @@
-name: YT Buttons PHP checks
+name: YT Buttons release checks
 on:
   push:
     branches:
       - poc-02a-custom-element
+      - main
   workflow_dispatch:
 permissions:
   contents: read
@@ -42,26 +43,26 @@ jobs:
             echo "Synthetic Chromium $fixture: passed"
           done
       - name: Build and verify installable archive
-        run: python3 scripts/package.py --output /tmp/YT_Buttons_1.0.0-rc.1.zip
-  publish-rc:
+        run: python3 scripts/package.py --output /tmp/YT_Buttons_1.0.0.zip
+  publish-stable:
     needs: php-check
-    if: github.event_name == 'push' && github.ref == 'refs/heads/poc-02a-custom-element'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
       contents: write
     steps:
       - uses: actions/checkout@v4
-      - name: Publish explicitly scoped prerelease
+      - name: Publish owner-approved 1.0.0
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          version=1.0.0-rc.1
+          version=1.0.0
           tag="v$version"
-          grep -Fq " * Version: $version" poc/yt-buttons/yt-buttons.php
+          grep -Fxq " * Version: $version" poc/yt-buttons/yt-buttons.php
           if gh release view "$tag" >/dev/null 2>&1; then
-            echo "Prerelease already exists; not overwriting it."
+            echo "Stable release already exists; not overwriting it."
             exit 0
           fi
           python3 scripts/package.py --output "/tmp/YT_Buttons_$version.zip"
-          gh release create "$tag" "/tmp/YT_Buttons_$version.zip" --target "$GITHUB_SHA" --prerelease --title "YT Buttons $version" --notes-file docs/RELEASE-RC1.md
+          gh release create "$tag" "/tmp/YT_Buttons_$version.zip" --target "$GITHUB_SHA" --latest --title "YT Buttons $version" --notes-file docs/RELEASE-1.0.0.md

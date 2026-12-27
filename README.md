@@ -3,9 +3,9 @@
 Create individually designed buttons in the WordPress YOOtheme Pro builder,
 without changing the original Button element. GPL-3.0-only; no external services.
 
-**Current candidate: 1.0.0-rc.1** — the owner reported that 0.0.7 works as
-expected. This candidate adds six UI languages and focused release hardening.
-Live installation/upgrade, translated editor and final acceptance remain pending.
+**Stable release: 1.0.0** — the owner accepted the release candidate on
+27 December 2026. Six UI languages and focused release hardening are included.
+The installable archive is published on GitHub.
 
 [Releases](https://github.com/hankimuye/YT-Buttons/releases) — use the
 WordPress-installable ZIP, not the GitHub-generated source archive.
@@ -34,8 +34,9 @@ borderless. Old POC buttons with unselected color mode follow the theme.
 
 Eligible YOOtheme Pro 5.0.58 and newer; exact versions are not pinned.
 The user-provided 5.0.58, 5.0.59 and 5.0.60 sources were reviewed and compared.
-The owner reported that 0.0.7 works as expected on their test site; RC1 and
-older/newer theme versions are not claimed live-qualified. UI translations:
+The owner reported that 0.0.7 works as expected on their test site and
+approved RC1. Older/newer theme versions, child themes and the complete
+locale/browser matrix are not independently live-qualified. UI translations:
 English, Nederlands, Deutsch, Français, Español, Português (regional fallback).
 WordPress 6.1 and PHP 7.4 are declared minima, not independently live-qualified.
 
@@ -51,10 +52,11 @@ reactivation restores it. Keep the plugin active for pages using its elements.
 ```sh
 python3 scripts/build-translations.py
 php tests/rc1-qualification.php
-python3 scripts/package.py --output YT_Buttons_1.0.0-rc.1.zip
+python3 scripts/package.py --output YT_Buttons_1.0.0.zip
 ```
 
-See [candidate qualification and scope](docs/RC1-Qualification.md).
+See [1.0.0 release acceptance and scope](docs/RELEASE-1.0.0.md) and
+[the candidate qualification record](docs/RC1-Qualification.md).
 No proprietary theme files are in the source or installable package.
 For private security reports use GitHub's private vulnerability reporting
 if enabled; do not post secrets or exploit details publicly.

@@ -2,7 +2,7 @@
 /**
  * Plugin Name: YT Buttons
  * Description: Independently styled buttons for the YOOtheme Pro builder.
- * Version: 1.0.0-rc.1
+ * Version: 1.0.0
  * Requires at least: 6.1
  * Requires PHP: 7.4
  * License: GPL-3.0-only
@@ -17,7 +17,7 @@ if (!defined('ABSPATH')) exit;
 require_once __DIR__ . '/design.php';
 require_once __DIR__ . '/i18n.php';
 
-const VERSION = '1.0.0-rc.1';
+const VERSION = '1.0.0';
 const MIN_THEME = '5.0.58';
 const REVIEWED_THEME = '5.0.60';
 
