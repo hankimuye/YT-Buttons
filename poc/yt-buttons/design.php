@@ -6,6 +6,7 @@ function defaults(): array {
     return [
         'content' => 'Explore more', 'link' => '#', 'new_tab' => false,
         'icon' => '', 'icon_position' => 'left', 'icon_size' => 20, 'icon_gap' => 8,
+        'icon_only' => false, 'accessible_label' => '',
         'fill' => 'solid', 'background' => '#205e8b', 'gradient_end' => '#7442ab',
         'gradient_angle' => 135, 'foreground' => '#ffffff',
         'border_color' => '#205e8b', 'border_width' => 1,
@@ -98,19 +99,27 @@ function icon_markup(array $props): string {
 function button_markup(array $props, bool $styled = true): string {
     $p = array_replace(defaults(), $props);
     $content = trim(wp_strip_all_tags(scalar_text($p['content'])));
-    if ($content === '') return '';
+    $icon = icon_markup($p);
+    $iconOnly = $icon !== '' && (enabled($p['icon_only']) || $content === '');
+    $accessible = trim(wp_strip_all_tags(scalar_text($p['accessible_label'])));
+    // A real accessible name is required. No guessed label based on icon ID.
+    $name = $iconOnly && $accessible !== '' ? $accessible : $content;
+    if ($name === '') return '';
     $url = safe_link($p['link']);
-    $label = esc_html($content);
-    // Keep the content representation text-only. Existing label-only buttons
-    // retain their original label markup. Unknown/invalid IDs cannot insert HTML.
-    $icon = $styled ? icon_markup($p) : '';
-    if ($icon !== '') {
+    $label = esc_html($name);
+    // Keep unstyled content text-only. Removing an icon restores visible text.
+    if ($styled && $iconOnly) {
+        $label = $icon . '<span class="ytb-icon-only-label">' . $label . '</span>';
+    } elseif ($styled && $icon !== '') {
         $label = '<span class="ytb-custom-label">' . $label . '</span>';
         $label = choice($p['icon_position'], ['left', 'right'], 'left') === 'right'
             ? $label . $icon : $icon . $label;
     }
-    $attributes = $styled ? ' class="ytb-custom-button" style="' . esc_attr(button_style($p)) . '"' : '';
+    $attributes = $styled ? ' class="ytb-custom-button' . ($iconOnly ? ' ytb-icon-only' : '') . '" style="' . esc_attr(button_style($p)) . '"' : '';
     if ($url === '') return '<span' . $attributes . '>' . $label . '</span>';
+    // The fallback label is also an accessible name; explicitly name icon-only
+    // links even when the icon component has not yet rendered.
+    if ($styled && $iconOnly) $attributes .= ' aria-label="' . esc_attr($name) . '"';
     return '<a' . $attributes . ' href="' . $url . '"' .
         (enabled($p['new_tab']) ? ' target="_blank" rel="noopener noreferrer"' : '') . '>' . $label . '</a>';
 }

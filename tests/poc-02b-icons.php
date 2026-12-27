@@ -7,7 +7,7 @@ $inherited = $count;
 check($item['fields']['icon']['type'] === 'icon', 'native icon picker');
 check(in_array('icon', $item['fieldset']['default']['fields'][0]['fields'], true), 'picker in Content tab');
 foreach (['icon_position', 'icon_size', 'icon_gap'] as $key) {
-    check($item['fields'][$key]['enable'] === 'icon', 'control only enabled with icon: ' . $key);
+    check(strpos($item['fields'][$key]['enable'], 'icon') === 0, 'control only enabled with icon: ' . $key);
 }
 check(!contains(\YTButtons\button_markup(['content' => 'Original', 'link' => '/read']), 'uk-icon='), 'existing button has no icon');
 check(!contains(\YTButtons\button_markup(['icon' => '', 'content' => 'Original']), 'ytb-custom-label'), 'cleared icon preserves plain label');
@@ -36,7 +36,7 @@ check(contains(\YTButtons\button_markup(['icon' => 'star', 'icon_gap' => '100'])
 $invalidPosition = \YTButtons\button_markup(['icon' => 'star', 'icon_position' => 'invalid']);
 check(strpos($invalidPosition, 'class="ytb-custom-icon"') < strpos($invalidPosition, 'class="ytb-custom-label"'), 'position falls back to left');
 check(\YTButtons\button_markup(['icon' => 'star', 'content' => 'Read', 'link' => '/read'], false) === '<a href="/read">Read</a>', 'unstyled content representation remains text only');
-check(\YTButtons\button_markup(['icon' => 'star', 'content' => '']) === '', 'icon-only does not render unnamed button');
+check(\YTButtons\button_markup(['icon' => 'star', 'content' => '']) === '', 'icon-only still does not render unnamed button');
 check(!contains(\YTButtons\button_markup(['icon' => 'star', 'link' => 'javascript:alert(1)']), 'href='), 'unsafe link remains rejected');
 $css = file_get_contents($dir . '/buttons.css');
 check(contains($css, 'gap: var(--ytb-icon-gap, 8px);'), 'icon gap applied');

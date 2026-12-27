@@ -2,7 +2,7 @@
 /**
  * Plugin Name: YT Buttons
  * Description: Independently styled buttons for the YOOtheme Pro builder.
- * Version: 0.0.5
+ * Version: 0.0.6
  * Requires at least: 6.1
  * Requires PHP: 7.4
  * License: GPL-3.0-only
@@ -15,7 +15,7 @@ namespace YTButtons;
 if (!defined('ABSPATH')) exit;
 require_once __DIR__ . '/design.php';
 
-const VERSION = '0.0.5';
+const VERSION = '0.0.6';
 const MIN_THEME = '5.0.58';
 const REVIEWED_THEME = '5.0.60';
 
@@ -65,7 +65,7 @@ function report(): void {
         'registration' => $GLOBALS['yt_buttons_status'] ?? 'not_registered',
         'php' => PHP_VERSION,
     ];
-    echo '<div class="wrap"><h1>YT Buttons — POC-02B</h1><p>Open the YOOtheme builder and add the YT Buttons element. This experimental build does not modify native Button elements.</p><textarea class="large-text code" rows="8" readonly aria-label="Diagnostic report">' .
+    echo '<div class="wrap"><h1>YT Buttons — POC-02C</h1><p>Open the YOOtheme builder and add the YT Buttons element. This experimental build does not modify native Button elements.</p><textarea class="large-text code" rows="8" readonly aria-label="Diagnostic report">' .
         esc_textarea(wp_json_encode($data, JSON_PRETTY_PRINT)) . '</textarea></div>';
 }
 function menu(): void {

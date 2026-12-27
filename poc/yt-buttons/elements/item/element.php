@@ -12,11 +12,13 @@ return [
     'fields' => [
         'content' => ['label' => 'Button label'],
         'icon' => ['label' => 'Icon', 'type' => 'icon', 'description' => 'Select an optional icon from the icon library.'],
+        'icon_only' => ['type' => 'checkbox', 'text' => 'Icon only (hide button text)', 'enable' => 'icon'],
+        'accessible_label' => ['label' => 'Accessible label', 'description' => 'Describe the action, for example Search or Download. Required for an icon-only button if Button label is empty; otherwise the button label is used.', 'enable' => 'icon && (icon_only || !content)'],
         'link' => '${builder.link}',
         'new_tab' => ['type' => 'checkbox', 'text' => 'Open in a new tab'],
-        'icon_position' => ['label' => 'Icon position', 'type' => 'select', 'options' => ['Left of text' => 'left', 'Right of text' => 'right'], 'enable' => 'icon'],
+        'icon_position' => ['label' => 'Icon position', 'type' => 'select', 'options' => ['Left of text' => 'left', 'Right of text' => 'right'], 'enable' => 'icon && !icon_only && content'],
         'icon_size' => $range('Icon size (px)', 12, 72) + ['enable' => 'icon'],
-        'icon_gap' => $range('Space between icon and text (px)', 0, 40) + ['enable' => 'icon'],
+        'icon_gap' => $range('Space between icon and text (px)', 0, 40) + ['enable' => 'icon && !icon_only && content'],
         'fill' => ['label' => 'Fill', 'type' => 'select', 'options' => ['Solid' => 'solid', 'Gradient' => 'gradient', 'Transparent' => 'transparent']],
         'background' => $color('Background'),
         'gradient_end' => $color('Gradient end color') + ['enable' => "fill == 'gradient'"],
@@ -39,7 +41,7 @@ return [
         'hover_border' => $color('Hover border color'),
     ],
     'fieldset' => ['default' => ['type' => 'tabs', 'fields' => [
-        ['title' => 'Content', 'fields' => ['content', 'icon', 'link', 'new_tab']],
+        ['title' => 'Content', 'fields' => ['content', 'icon', 'icon_only', 'accessible_label', 'link', 'new_tab']],
         ['title' => 'Design', 'fields' => [
             ['type' => 'group', 'label' => 'Fill and border', 'fields' => ['fill', 'background', 'gradient_end', 'gradient_angle', 'foreground', 'border_color', 'border_width']],
             ['type' => 'group', 'label' => 'Corners — independently adjustable', 'fields' => ['radius_tl', 'radius_tr', 'radius_br', 'radius_bl']],

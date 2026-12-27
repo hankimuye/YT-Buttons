@@ -58,3 +58,24 @@
     min-width: 0;
     overflow-wrap: anywhere;
 }
+
+/* An icon-only button has no text layout or gap once UIkit has rendered
+   the SVG. Keep a readable fallback when the icon is missing or JS fails.
+   The visually hidden label is still available to assistive technology. */
+.ytb-custom-group .ytb-icon-only {
+    position: relative;
+    min-width: 24px;
+    gap: 0;
+}
+.ytb-custom-group .ytb-icon-only:has(> .ytb-custom-icon svg) > .ytb-icon-only-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+}

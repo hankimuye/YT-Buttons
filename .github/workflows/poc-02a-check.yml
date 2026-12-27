@@ -18,4 +18,17 @@ jobs:
           find poc/yt-buttons -name '*.php' -print0 | xargs -0 -n1 php -l
           php -l tests/poc-02a-fixture.php
           php -l tests/poc-02b-icons.php
-      - run: php tests/poc-02b-icons.php
+          php -l tests/poc-02c-icon-only.php
+          php -l tests/poc-02c-browser.php
+      - run: php tests/poc-02c-icon-only.php
+      - name: Synthetic browser layout check (if Chromium installed)
+        run: |
+          browser=$(command -v google-chrome || command -v chromium || command -v chromium-browser || true)
+          if [ -z "$browser" ]; then
+            echo "SKIP: Chromium unavailable"
+            exit 0
+          fi
+          php tests/poc-02c-browser.php > /tmp/ytb-icon-test.html
+          "$browser" --headless --no-sandbox --disable-gpu --disable-background-networking --disable-dev-shm-usage --window-size=390,844 --dump-dom file:///tmp/ytb-icon-test.html > /tmp/ytb-icon-result.html
+          grep -q '<body data-result="pass">' /tmp/ytb-icon-result.html || { cat /tmp/ytb-icon-result.html; exit 1; }
+          echo "Synthetic Chromium icon-only layout: passed"
