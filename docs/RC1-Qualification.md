@@ -94,3 +94,11 @@ because inactive custom elements stop rendering. Optional YT Icons and
 coexistence with other YT plugins remain manual. Record diagnostic report
 (WordPress/PHP/YOOtheme/version/status) and any browser issues. Do not claim
 all theme versions or WCAG conformance without those tests.
+
+## Candidate results
+- Source commit `ff3fd023ec90e161e38b122507aa6fd716b8b1d5`, GitHub Actions run 52113431017: passed.
+- PHP 8.5.4: 9 plugin files and 7 fixtures linted, 238 inherited + 95 RC-specific checks = 333 passed. Both actual headless Chromium synthetic fixtures passed, including focus and theme-color switch.
+- All 74 UI keys in five translated catalogues verified; reproducible PO/MO build; English fallback.
+- Synthetic 1000 representative markup renders: 52.25 ms, 565,000 output bytes; CSS 3092 bytes; peak process allocation 2,097,152 bytes. These measurements are not a live site benchmark.
+- Package: 23 files, 48,659 bytes; SHA-256 fd09f186d394e7492d8cd5bf759d6a8c9ac3b54a4ba891bba5278f7c4814fbac. GitHub prerelease asset reports the same digest and size.
+- [Published prerelease v1.0.0-rc.1](https://github.com/hankimuye/YT-Buttons/releases/tag/v1.0.0-rc.1), no stable release published yet. Final owner acceptance and RC manual check remain pending.
