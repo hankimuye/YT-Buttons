@@ -1,0 +1,20 @@
+name: POC-02A PHP checks
+on:
+  push:
+    branches:
+      - poc-02a-custom-element
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  php-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: php -v
+      - name: Lint plugin and fixtures
+        run: |
+          find poc/yt-buttons -name '*.php' -print0 | xargs -0 -n1 php -l
+          php -l tests/poc-02a-fixture.php
+      - run: php tests/poc-02a-fixture.php

@@ -1,0 +1,45 @@
+/* SPDX-License-Identifier: GPL-3.0-only */
+.ytb-custom-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: var(--ytb-align, flex-start);
+    gap: var(--ytb-gap, 10px);
+}
+.ytb-custom-group .ytb-custom-item {
+    display: flex;
+    max-width: 100%;
+    min-width: 0;
+}
+.ytb-custom-group .ytb-custom-button {
+    display: inline-flex;
+    box-sizing: border-box;
+    justify-content: center;
+    align-items: center;
+    width: var(--ytb-width, auto);
+    max-width: 100%;
+    min-height: 24px;
+    padding: var(--ytb-padding);
+    border: var(--ytb-border-width) solid var(--ytb-border);
+    border-radius: var(--ytb-radius);
+    background: var(--ytb-bg);
+    color: var(--ytb-fg);
+    font-size: var(--ytb-font-size);
+    font-weight: var(--ytb-font-weight);
+    box-shadow: var(--ytb-shadow);
+    line-height: 1.3;
+    text-align: center;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+.ytb-custom-group a.ytb-custom-button:hover,
+.ytb-custom-group a.ytb-custom-button:focus-visible {
+    background: var(--ytb-hover-bg);
+    color: var(--ytb-hover-fg);
+    border-color: var(--ytb-hover-border);
+    text-decoration: none;
+}
+.ytb-custom-group a.ytb-custom-button:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+}

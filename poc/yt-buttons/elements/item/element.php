@@ -1,0 +1,47 @@
+<?php
+// SPDX-License-Identifier: GPL-3.0-only
+$range = static function ($label, $min, $max) {
+    return ['label' => $label, 'type' => 'range', 'attrs' => ['type' => 'number', 'min' => $min, 'max' => $max, 'step' => 1]];
+};
+$color = static function ($label) { return ['label' => $label, 'type' => 'color']; };
+return [
+    'name' => 'yt_buttons_item', 'title' => 'Custom button', 'width' => 500,
+    'defaults' => \YTButtons\defaults(),
+    'placeholder' => ['props' => ['content' => 'Explore more', 'link' => '#']],
+    'templates' => ['render' => __DIR__ . '/templates/render.php', 'content' => __DIR__ . '/templates/content.php'],
+    'fields' => [
+        'content' => ['label' => 'Button label'],
+        'link' => '${builder.link}',
+        'new_tab' => ['type' => 'checkbox', 'text' => 'Open in a new tab'],
+        'fill' => ['label' => 'Fill', 'type' => 'select', 'options' => ['Solid' => 'solid', 'Gradient' => 'gradient', 'Transparent' => 'transparent']],
+        'background' => $color('Background'),
+        'gradient_end' => $color('Gradient end color') + ['enable' => "fill == 'gradient'"],
+        'gradient_angle' => $range('Gradient angle (degrees)', 0, 360) + ['enable' => "fill == 'gradient'"],
+        'foreground' => $color('Text color'),
+        'border_color' => $color('Border color'),
+        'border_width' => $range('Border width (px)', 0, 12),
+        'radius_tl' => $range('Top left (px)', 0, 100),
+        'radius_tr' => $range('Top right (px)', 0, 100),
+        'radius_br' => $range('Bottom right (px)', 0, 100),
+        'radius_bl' => $range('Bottom left (px)', 0, 100),
+        'padding_x' => $range('Horizontal padding (px)', 0, 96),
+        'padding_y' => $range('Vertical padding (px)', 0, 48),
+        'font_size' => $range('Font size (px)', 12, 36),
+        'font_weight' => ['label' => 'Font weight', 'type' => 'select', 'options' => ['Normal' => '400', 'Medium' => '500', 'Semibold' => '600', 'Bold' => '700', 'Extra bold' => '800']],
+        'shadow' => ['label' => 'Shadow', 'type' => 'select', 'options' => ['None' => 'none', 'Soft' => 'soft', 'Raised' => 'raised', 'Deep' => 'deep']],
+        'full_width' => ['type' => 'checkbox', 'text' => 'Fill available width'],
+        'hover_background' => $color('Hover background'),
+        'hover_foreground' => $color('Hover text color'),
+        'hover_border' => $color('Hover border color'),
+    ],
+    'fieldset' => ['default' => ['type' => 'tabs', 'fields' => [
+        ['title' => 'Content', 'fields' => ['content', 'link', 'new_tab']],
+        ['title' => 'Design', 'fields' => [
+            ['type' => 'group', 'label' => 'Fill and border', 'fields' => ['fill', 'background', 'gradient_end', 'gradient_angle', 'foreground', 'border_color', 'border_width']],
+            ['type' => 'group', 'label' => 'Corners — independently adjustable', 'fields' => ['radius_tl', 'radius_tr', 'radius_br', 'radius_bl']],
+            ['type' => 'group', 'label' => 'Size and typography', 'fields' => ['padding_x', 'padding_y', 'font_size', 'font_weight', 'full_width']],
+            'shadow',
+        ]],
+        ['title' => 'Hover', 'fields' => ['hover_background', 'hover_foreground', 'hover_border']],
+    ]]],
+];
