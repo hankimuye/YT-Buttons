@@ -39,3 +39,10 @@ Synthetic test palettes are original and do not copy any theme.
    Custom colors; verify entered values persist.
 4. Save, reopen, duplicate, test icon-only and narrow-screen layout. Verify
    the original native Button stays unchanged.
+
+## Automated verification
+- Implementation commit: `7c14712adcde984fe408af7ad45df15887f5daf4`.
+- GitHub Actions run 52110913701, PHP 8.5.4: all 8 plugin PHP files and 6 fixtures linted. 123 baseline/schema, 39 icon, 32 icon-only and 44 color checks: 238 total passed.
+- Headless Chromium: prior synthetic icon-only layout passed; new synthetic theme palette fixture passed for theme and native color parity, border and shape, primary/inverse/active states, theme palette switch and independent custom colors.
+- ZIP exact file contents and archive integrity verified. SHA-256: 5507c32e3e862cf5ec29c5b3cf2c5ca77fc391d9baf4bdfe675ba233c4a75e01.
+- Actual WordPress/YOOtheme Styler, editor, color inheritance across presets and retained custom values on save/reopen still require live qualification.
