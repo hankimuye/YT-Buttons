@@ -1,0 +1,227 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# YT Buttons translations.
+
+msgid ""
+msgstr "Project-Id-Version: YT Buttons 1.0.0\nLanguage: pt_PT\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
+
+msgid "Custom button"
+msgstr "Botão personalizado"
+
+msgid "Buttons"
+msgstr "Botões"
+
+msgid "Space between buttons (px)"
+msgstr "Espaço entre botões (px)"
+
+msgid "Alignment"
+msgstr "Alinhamento"
+
+msgid "Left"
+msgstr "Esquerda"
+
+msgid "Center"
+msgstr "Centro"
+
+msgid "Right"
+msgstr "Direita"
+
+msgid "Content"
+msgstr "Conteúdo"
+
+msgid "Layout"
+msgstr "Disposição"
+
+msgid "Button label"
+msgstr "Texto do botão"
+
+msgid "Icon"
+msgstr "Ícone"
+
+msgid "Select an optional icon from the icon library."
+msgstr "Selecione um ícone opcional da biblioteca."
+
+msgid "Icon only (hide button text)"
+msgstr "Apenas ícone (ocultar o texto do botão)"
+
+msgid "Accessible label"
+msgstr "Rótulo acessível"
+
+msgid "Describe the action, for example Search or Download. Required for an icon-only button if Button label is empty; otherwise the button label is used."
+msgstr "Descreva a ação, por exemplo Pesquisar ou Transferir. Obrigatório num botão apenas com ícone se o texto do botão estiver vazio; caso contrário, utiliza-se o texto do botão."
+
+msgid "Open in a new tab"
+msgstr "Abrir num novo separador"
+
+msgid "Icon position"
+msgstr "Posição do ícone"
+
+msgid "Left of text"
+msgstr "À esquerda do texto"
+
+msgid "Right of text"
+msgstr "À direita do texto"
+
+msgid "Icon size (px)"
+msgstr "Tamanho do ícone (px)"
+
+msgid "Space between icon and text (px)"
+msgstr "Espaço entre o ícone e o texto (px)"
+
+msgid "Colors"
+msgstr "Cores"
+
+msgid "Use theme colors"
+msgstr "Utilizar as cores do tema"
+
+msgid "Custom colors"
+msgstr "Cores personalizadas"
+
+msgid "Use the active YOOtheme palette by default. Choose Custom colors to override the theme."
+msgstr "Utilize por predefinição a paleta ativa do YOOtheme. Escolha Cores personalizadas para substituir as cores do tema."
+
+msgid "Theme button style"
+msgstr "Estilo de botão do tema"
+
+msgid "Default"
+msgstr "Predefinido"
+
+msgid "Primary"
+msgstr "Principal"
+
+msgid "Secondary"
+msgstr "Secundário"
+
+msgid "Danger"
+msgstr "Perigo"
+
+msgid "Fill"
+msgstr "Preenchimento"
+
+msgid "Solid"
+msgstr "Sólido"
+
+msgid "Gradient"
+msgstr "Gradiente"
+
+msgid "Transparent"
+msgstr "Transparente"
+
+msgid "Background"
+msgstr "Fundo"
+
+msgid "Gradient end color"
+msgstr "Cor final do gradiente"
+
+msgid "Gradient angle (degrees)"
+msgstr "Ângulo do gradiente (graus)"
+
+msgid "Text color"
+msgstr "Cor do texto"
+
+msgid "Border color"
+msgstr "Cor da borda"
+
+msgid "Border width (px)"
+msgstr "Largura da borda (px)"
+
+msgid "In theme mode, changes the thickness of borders provided by the selected theme style."
+msgstr "No modo tema, altera a espessura das bordas definidas pelo estilo selecionado."
+
+msgid "Top left (px)"
+msgstr "Superior esquerdo (px)"
+
+msgid "Top right (px)"
+msgstr "Superior direito (px)"
+
+msgid "Bottom right (px)"
+msgstr "Inferior direito (px)"
+
+msgid "Bottom left (px)"
+msgstr "Inferior esquerdo (px)"
+
+msgid "Horizontal padding (px)"
+msgstr "Espaçamento interno horizontal (px)"
+
+msgid "Vertical padding (px)"
+msgstr "Espaçamento interno vertical (px)"
+
+msgid "Font size (px)"
+msgstr "Tamanho da letra (px)"
+
+msgid "Font weight"
+msgstr "Peso da letra"
+
+msgid "Normal"
+msgstr "Normal"
+
+msgid "Medium"
+msgstr "Médio"
+
+msgid "Semibold"
+msgstr "Seminegrito"
+
+msgid "Bold"
+msgstr "Negrito"
+
+msgid "Extra bold"
+msgstr "Extra negrito"
+
+msgid "Shadow"
+msgstr "Sombra"
+
+msgid "None"
+msgstr "Nenhuma"
+
+msgid "Soft"
+msgstr "Suave"
+
+msgid "Raised"
+msgstr "Elevada"
+
+msgid "Deep"
+msgstr "Profunda"
+
+msgid "Fill available width"
+msgstr "Preencher a largura disponível"
+
+msgid "Hover background"
+msgstr "Fundo ao passar o cursor"
+
+msgid "Hover text color"
+msgstr "Cor do texto ao passar o cursor"
+
+msgid "Hover border color"
+msgstr "Cor da borda ao passar o cursor"
+
+msgid "Design"
+msgstr "Aspeto"
+
+msgid "Fill and border"
+msgstr "Preenchimento e borda"
+
+msgid "Corners — independently adjustable"
+msgstr "Cantos — ajustáveis individualmente"
+
+msgid "Size and typography"
+msgstr "Tamanho e tipografia"
+
+msgid "Hover"
+msgstr "Ao passar o cursor"
+
+msgid "Check text and background contrast in normal and hover states, especially for gradients and transparent fills."
+msgstr "Verifique o contraste entre texto e fundo no estado normal e ao passar o cursor, especialmente com gradientes e preenchimentos transparentes."
+
+msgid "Keep buttons large enough to tap comfortably on touchscreens."
+msgstr "Mantenha os botões suficientemente grandes para tocar confortavelmente em ecrãs táteis."
+
+msgid "YT Buttons — Diagnostics"
+msgstr "YT Buttons — Diagnóstico"
+
+msgid "Open the YOOtheme builder and add the YT Buttons element. Native Button elements are not modified."
+msgstr "Abra o construtor YOOtheme e adicione o elemento YT Buttons. Os botões nativos não são modificados."
+
+msgid "Diagnostic report"
+msgstr "Relatório de diagnóstico"
+
+msgid "YT Buttons requires a compatible YOOtheme Pro installation. The builder element is unavailable if the theme or required API is missing."
+msgstr "YT Buttons requer uma instalação compatível do YOOtheme Pro. O elemento não está disponível se o tema ou a API necessária estiver ausente."

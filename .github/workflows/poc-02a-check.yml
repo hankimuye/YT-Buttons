@@ -1,0 +1,71 @@
+name: YT Buttons release checks
+on:
+  push:
+    branches:
+      - poc-02a-custom-element
+      - main
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  php-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: php -v
+      - name: Lint plugin and fixtures
+        run: |
+          find poc/yt-buttons -name '*.php' -print0 | xargs -0 -n1 php -l
+          php -l tests/poc-02a-fixture.php
+          php -l tests/poc-02b-icons.php
+          php -l tests/poc-02c-icon-only.php
+          php -l tests/poc-02c-browser.php
+          php -l tests/poc-02d-theme-colors.php
+          php -l tests/poc-02d-browser.php
+          php -l tests/rc1-qualification.php
+      - run: php tests/rc1-qualification.php
+      - name: Verify translation catalogues
+        run: |
+          python3 scripts/build-translations.py
+          git diff --exit-code -- poc/yt-buttons/languages
+      - name: Synthetic browser layout and color checks (if Chromium installed)
+        run: |
+          browser=$(command -v google-chrome || command -v chromium || command -v chromium-browser || true)
+          if [ -z "$browser" ]; then
+            echo "SKIP: Chromium unavailable"
+            exit 0
+          fi
+          for fixture in poc-02c-browser poc-02d-browser; do
+            php "tests/$fixture.php" > /tmp/ytb-test.html
+            "$browser" --headless --no-sandbox --disable-gpu --disable-background-networking --disable-dev-shm-usage --window-size=390,844 --dump-dom file:///tmp/ytb-test.html > /tmp/ytb-result.html
+            grep -q '<body[^>]*data-result="pass"' /tmp/ytb-result.html || { cat /tmp/ytb-result.html; exit 1; }
+            echo "Synthetic Chromium $fixture: passed"
+            if [ "$fixture" = "poc-02d-browser" ]; then
+              node tests/chromium-keyboard.mjs "$browser" /tmp/ytb-test.html
+            fi
+          done
+      - name: Build and verify installable archive
+        run: python3 scripts/package.py --output /tmp/YT_Buttons_1.0.0.zip
+  publish-stable:
+    needs: php-check
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish owner-approved 1.0.0
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=1.0.0
+          tag="v$version"
+          grep -Fxq " * Version: $version" poc/yt-buttons/yt-buttons.php
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "Stable release already exists; not overwriting it."
+            exit 0
+          fi
+          python3 scripts/package.py --output "/tmp/YT_Buttons_$version.zip"
+          gh release create "$tag" "/tmp/YT_Buttons_$version.zip" --target "$GITHUB_SHA" --latest --title "YT Buttons $version" --notes-file docs/RELEASE-1.0.0.md

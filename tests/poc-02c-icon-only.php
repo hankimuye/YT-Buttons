@@ -1,0 +1,47 @@
+<?php
+// SPDX-License-Identifier: GPL-3.0-only
+require __DIR__ . '/poc-02b-icons.php';
+$prior = $count;
+
+check($item['fields']['icon_only']['type'] === 'checkbox', 'icon-only toggle');
+check($item['fields']['icon_only']['enable'] === 'icon', 'toggle only when icon selected');
+check(in_array('accessible_label', $item['fieldset']['default']['fields'][0]['fields'], true), 'accessible label control');
+check(contains($item['fields']['icon_position']['enable'], '!icon_only'), 'position irrelevant for icon-only');
+check(contains($item['fields']['icon_gap']['enable'], '!icon_only'), 'spacing irrelevant for icon-only');
+$a = \YTButtons\button_markup(['content' => 'Search', 'icon' => 'search', 'icon_only' => true, 'link' => '/search']);
+check(contains($a, 'class="ytb-custom-button ytb-icon-only '), 'icon-only class');
+check(contains($a, 'aria-label="Search"'), 'name from existing label');
+check(contains($a, '<span class="ytb-icon-only-label">Search</span>'), 'fallback label');
+check(!contains($a, 'class="ytb-custom-label"'), 'no ordinary visible label markup');
+check(contains($a, 'uk-icon="icon: search; width: 20; height: 20"'), 'icon preserved');
+check(contains($a, 'href="/search"'), 'link unchanged');
+$b = \YTButtons\button_markup(['content' => '', 'accessible_label' => 'Download PDF', 'icon' => 'download', 'link' => '/download']);
+check(contains($b, 'class="ytb-custom-button ytb-icon-only '), 'blank text automatically uses icon-only mode');
+check(contains($b, 'aria-label="Download PDF"'), 'explicit accessible name');
+check(contains($b, '>Download PDF</span>'), 'fallback text from accessible label');
+$c = \YTButtons\button_markup(['content' => 'Download', 'accessible_label' => 'Download PDF', 'icon' => 'download', 'icon_only' => '1']);
+check(contains($c, 'aria-label="Download PDF"'), 'explicit label overrides hidden ordinary label');
+check(!contains($c, '>Download</span>'), 'old label absent where overridden');
+check(\YTButtons\button_markup(['content' => '', 'icon' => 'star', 'accessible_label' => '']) === '', 'unnamed icon-only button not rendered');
+check(\YTButtons\button_markup(['content' => ' ', 'icon' => 'star', 'accessible_label' => '<img onerror=alert(1)>']) === '', 'markup-only name not considered valid');
+$d = \YTButtons\button_markup(['content' => '', 'icon' => 'star', 'accessible_label' => 'Open "guide" & learn']);
+check(contains($d, 'aria-label="Open &quot;guide&quot; &amp; learn"'), 'accessible name safely escaped');
+check(contains($d, '<span class="ytb-icon-only-label">Open &quot;guide&quot; &amp; learn</span>'), 'fallback safely escaped');
+$cleared = \YTButtons\button_markup(['content' => 'Search', 'icon' => '', 'icon_only' => true]);
+check(!contains($cleared, 'ytb-icon-only'), 'cleared icon restores normal mode');
+check(contains($cleared, '>Search</a>'), 'cleared icon restores visible label');
+$bad = \YTButtons\button_markup(['content' => 'Search', 'icon' => 'a; width: 4000', 'icon_only' => true]);
+check(!contains($bad, 'ytb-icon-only') && !contains($bad, 'uk-icon='), 'unsafe icon falls back to visible text');
+$normal = \YTButtons\button_markup(['content' => 'Search', 'icon' => 'search', 'accessible_label' => 'Alternate']);
+check(!contains($normal, 'ytb-icon-only') && !contains($normal, 'aria-label='), 'normal icon-and-text remains accessible by visible label');
+check(contains($normal, '>Search</span>'), 'normal visible label unchanged');
+check(\YTButtons\button_markup(['content' => '', 'icon' => 'search', 'accessible_label' => 'Search', 'link' => '/find'], false) === '<a href="/find">Search</a>', 'unstyled icon-only uses readable label');
+$disabled = \YTButtons\button_markup(['content' => 'Search', 'icon' => 'search', 'icon_only' => true, 'link' => 'javascript:alert(1)']);
+check(strpos($disabled, '<span ') === 0 && !contains($disabled,'href='), 'unsafe link remains noninteractive');
+check(contains($disabled, 'ytb-icon-only-label'), 'noninteractive icon-only retains fallback text');
+$circle = \YTButtons\button_markup(['content'=>'Search','icon'=>'search','icon_only'=>true,'padding_x'=>10,'padding_y'=>10,'radius_tl'=>100,'radius_tr'=>100,'radius_bl'=>100,'radius_br'=>100]);
+check(contains($circle, '--ytb-radius:100px 100px 100px 100px') && contains($circle, '--ytb-padding:10px 10px'), 'circle design controls retained');
+check(contains($css, '.ytb-icon-only:has(> .ytb-custom-icon svg) > .ytb-icon-only-label'), 'hide label only when SVG exists');
+check(contains($css, 'clip-path: inset(50%)'), 'visually hidden accessible label');
+check(contains($css, 'min-width: 24px'), 'minimum icon-only width');
+echo 'POC-02C: ' . ($count - $prior) . " targeted icon-only checks passed; $count total.\n";
