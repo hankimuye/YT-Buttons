@@ -16,6 +16,7 @@
     box-sizing: border-box;
     justify-content: center;
     align-items: center;
+    gap: var(--ytb-icon-gap, 8px);
     width: var(--ytb-width, auto);
     max-width: 100%;
     min-height: 24px;
@@ -42,4 +43,18 @@
 .ytb-custom-group a.ytb-custom-button:focus-visible {
     outline: 2px solid currentColor;
     outline-offset: 3px;
+}
+
+/* The icon inherits normal, hover and focus text colors. The label can wrap
+   on narrow screens while the icon remains aligned and does not shrink. */
+.ytb-custom-group .ytb-custom-icon {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    color: inherit;
+}
+.ytb-custom-group .ytb-custom-label {
+    min-width: 0;
+    overflow-wrap: anywhere;
 }

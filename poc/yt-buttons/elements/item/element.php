@@ -11,8 +11,12 @@ return [
     'templates' => ['render' => __DIR__ . '/templates/render.php', 'content' => __DIR__ . '/templates/content.php'],
     'fields' => [
         'content' => ['label' => 'Button label'],
+        'icon' => ['label' => 'Icon', 'type' => 'icon', 'description' => 'Select an optional icon from the icon library.'],
         'link' => '${builder.link}',
         'new_tab' => ['type' => 'checkbox', 'text' => 'Open in a new tab'],
+        'icon_position' => ['label' => 'Icon position', 'type' => 'select', 'options' => ['Left of text' => 'left', 'Right of text' => 'right'], 'enable' => 'icon'],
+        'icon_size' => $range('Icon size (px)', 12, 72) + ['enable' => 'icon'],
+        'icon_gap' => $range('Space between icon and text (px)', 0, 40) + ['enable' => 'icon'],
         'fill' => ['label' => 'Fill', 'type' => 'select', 'options' => ['Solid' => 'solid', 'Gradient' => 'gradient', 'Transparent' => 'transparent']],
         'background' => $color('Background'),
         'gradient_end' => $color('Gradient end color') + ['enable' => "fill == 'gradient'"],
@@ -35,11 +39,12 @@ return [
         'hover_border' => $color('Hover border color'),
     ],
     'fieldset' => ['default' => ['type' => 'tabs', 'fields' => [
-        ['title' => 'Content', 'fields' => ['content', 'link', 'new_tab']],
+        ['title' => 'Content', 'fields' => ['content', 'icon', 'link', 'new_tab']],
         ['title' => 'Design', 'fields' => [
             ['type' => 'group', 'label' => 'Fill and border', 'fields' => ['fill', 'background', 'gradient_end', 'gradient_angle', 'foreground', 'border_color', 'border_width']],
             ['type' => 'group', 'label' => 'Corners — independently adjustable', 'fields' => ['radius_tl', 'radius_tr', 'radius_br', 'radius_bl']],
             ['type' => 'group', 'label' => 'Size and typography', 'fields' => ['padding_x', 'padding_y', 'font_size', 'font_weight', 'full_width']],
+            ['type' => 'group', 'label' => 'Icon', 'fields' => ['icon_position', 'icon_size', 'icon_gap']],
             'shadow',
         ]],
         ['title' => 'Hover', 'fields' => ['hover_background', 'hover_foreground', 'hover_border']],

@@ -5,6 +5,7 @@ namespace YTButtons;
 function defaults(): array {
     return [
         'content' => 'Explore more', 'link' => '#', 'new_tab' => false,
+        'icon' => '', 'icon_position' => 'left', 'icon_size' => 20, 'icon_gap' => 8,
         'fill' => 'solid', 'background' => '#205e8b', 'gradient_end' => '#7442ab',
         'gradient_angle' => 135, 'foreground' => '#ffffff',
         'border_color' => '#205e8b', 'border_width' => 1,
@@ -67,6 +68,7 @@ function button_style(array $props): string {
         '--ytb-shadow:' . $shadow, '--ytb-width:' . (enabled($p['full_width']) ? '100%' : 'auto'),
         '--ytb-hover-bg:' . $c('hover_background'), '--ytb-hover-fg:' . $c('hover_foreground'),
         '--ytb-hover-border:' . $c('hover_border'),
+        '--ytb-icon-gap:' . $n('icon_gap', 0, 40) . 'px',
     ]);
 }
 
@@ -81,12 +83,32 @@ function safe_link($value): string {
     // A real navigation destination only. No script, data or other protocols.
     return esc_url($value, ['http', 'https', 'mailto', 'tel']);
 }
+/** A registry identifier, never SVG, a URL or arbitrary UIkit option syntax. */
+function icon_name($value): string {
+    return is_string($value) && preg_match('/^[a-zA-Z0-9][a-zA-Z0-9_-]{0,127}$/D', $value)
+        ? $value : '';
+}
+function icon_markup(array $props): string {
+    $id = icon_name($props['icon'] ?? '');
+    if ($id === '') return '';
+    $size = number($props['icon_size'] ?? 20, 12, 72, 20);
+    $options = 'icon: ' . $id . '; width: ' . $size . '; height: ' . $size;
+    return '<span class="ytb-custom-icon" uk-icon="' . esc_attr($options) . '" aria-hidden="true"></span>';
+}
 function button_markup(array $props, bool $styled = true): string {
     $p = array_replace(defaults(), $props);
     $content = trim(wp_strip_all_tags(scalar_text($p['content'])));
     if ($content === '') return '';
     $url = safe_link($p['link']);
     $label = esc_html($content);
+    // Keep the content representation text-only. Existing label-only buttons
+    // retain their original label markup. Unknown/invalid IDs cannot insert HTML.
+    $icon = $styled ? icon_markup($p) : '';
+    if ($icon !== '') {
+        $label = '<span class="ytb-custom-label">' . $label . '</span>';
+        $label = choice($p['icon_position'], ['left', 'right'], 'left') === 'right'
+            ? $label . $icon : $icon . $label;
+    }
     $attributes = $styled ? ' class="ytb-custom-button" style="' . esc_attr(button_style($p)) . '"' : '';
     if ($url === '') return '<span' . $attributes . '>' . $label . '</span>';
     return '<a' . $attributes . ' href="' . $url . '"' .
